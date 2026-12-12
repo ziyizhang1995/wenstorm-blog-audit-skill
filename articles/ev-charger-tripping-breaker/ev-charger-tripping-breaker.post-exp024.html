@@ -1,0 +1,210 @@
+<style>
+.ws-table-wrap table{display:table !important;overflow-x:visible !important;min-width:0 !important;width:100% !important;table-layout:fixed !important;}
+.ws-table-wrap th,.ws-table-wrap td{white-space:normal !important;word-break:break-word !important;overflow-wrap:anywhere !important;vertical-align:top;}
+.ws-scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0;}
+.ws-scenario-card{padding:16px 18px;border:1px solid #d6dbe0;border-radius:10px;background:#f8fafc;}
+.ws-scenario-card h3{margin:0 0 8px;font-size:15px;color:#0d1117;}
+.ws-scenario-card p{margin:0 0 10px;font-size:13px;color:#4a5568;line-height:1.5;}
+.ws-scenario-card a{font-size:13px;font-weight:600;color:#0b7dbb;text-decoration:none;}
+</style>
+<h2>TL;DR</h2>
+<p>An EV charger that keeps tripping the breaker may be drawing more current than the circuit supports, or there may be a wiring, outlet, ground-fault, vehicle, or charger problem. A replacement charger may help if the existing equipment is confirmed faulty or incompatible and the electrical circuit is suitable. If your existing charger is working correctly, repairing the circuit may be all you need. Identify the breaker type, circuit rating and charger’s maximum current before choosing a solution.</p>
+<p><strong>Safety notice:</strong> If your EV charger keeps tripping the breaker, stop charging and have the circuit checked by a licensed electrician. Do not repeatedly reset the breaker. Stop using the circuit immediately if you notice heat, odor, discoloration, melting, or visible damage.</p>
+<hr>
+<h2 id="selector">Find the right solution for your charging problem</h2>
+<div class="ws-scenario-grid">
+<div class="ws-scenario-card">
+<h3>My charger draws too much current</h3>
+<p>Check whether your charger’s maximum current matches your circuit and equipment ratings.</p>
+<a href="#circuit-match">Check circuit compatibility →</a>
+</div>
+<div class="ws-scenario-card">
+<h3>My outlet or breaker may be faulty</h3>
+<p>A replacement charger will not repair an electrical fault.</p>
+<a href="#electrician">When to call an electrician →</a>
+</div>
+<div class="ws-scenario-card">
+<h3>My existing charger has been confirmed faulty</h3>
+<p>Find a compatible replacement for your existing, verified charging circuit.</p>
+<a href="#replace">Explore replacement chargers →</a>
+</div>
+<div class="ws-scenario-card">
+<h3>I don’t know what is causing the problem</h3>
+<p>Identify the breaker type and record the charger or vehicle error code.</p>
+<a href="#identify-breaker">Start troubleshooting →</a>
+</div>
+</div>
+<hr>
+<h2 id="circuit-match">Match charging current to your circuit</h2>
+<p>Before considering a product change, confirm your circuit rating and the maximum continuous current your existing charger draws. Per <a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NEC 210.19(A)(1) and 210.20(A)</a>, continuous loads are sized at 125% of running current, which means a circuit’s practical continuous-charging current is 80% of its rating.</p>
+<div class="ws-table-wrap">
+<table>
+<colgroup>
+<col style="width:22%">
+<col style="width:36%">
+<col style="width:42%">
+</colgroup>
+<thead>
+<tr>
+<th style="padding:10px;text-align:left;vertical-align:top;">Circuit rating</th>
+<th style="padding:10px;text-align:left;vertical-align:top;">Typical maximum continuous charging current</th>
+<th style="padding:10px;text-align:left;vertical-align:top;">WenStorm 32A portable (fixed 32A on NEMA 14-50)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;vertical-align:top;">30A</td>
+<td style="padding:10px;vertical-align:top;">24A</td>
+<td style="padding:10px;vertical-align:top;">Not compatible — 32A exceeds the 24A continuous ceiling.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;">40A</td>
+<td style="padding:10px;vertical-align:top;">32A</td>
+<td style="padding:10px;vertical-align:top;">Confirm installation and manufacturer requirements for a 40A-circuit NEMA 14-50 install.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;">50A</td>
+<td style="padding:10px;vertical-align:top;">40A</td>
+<td style="padding:10px;vertical-align:top;">Suitable with a verified dedicated NEMA 14-50 setup on a 50A branch.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;">60A</td>
+<td style="padding:10px;vertical-align:top;">48A</td>
+<td style="padding:10px;vertical-align:top;">Not a direct NEMA 14-50 recommendation — 60A circuits are typically paired with 48A hardwired units.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If your existing charger is drawing current the circuit cannot continuously support, the problem is current matching — not necessarily the charger itself. Exceeding continuous-load limits is unsafe even if the breaker has not yet tripped, because insulation and connection points degrade from sustained over-temperature over time.</p>
+<hr>
+<h2 id="replace">When to replace your existing EV charger</h2>
+<p>A replacement charger is the right fix in a narrow set of conditions:</p>
+<ul>
+<li>A licensed electrician has inspected the branch circuit and confirmed the <strong>wiring, breaker, outlet and terminations are sound</strong>.</li>
+<li>Your existing EVSE has been diagnosed as faulty — either by its manufacturer’s support process (fault code lookup, warranty return) or by substitution testing with another known-good EVSE on the same circuit.</li>
+<li>The replacement charger’s maximum continuous current <strong>matches the circuit’s continuous rating</strong> (see the table above).</li>
+<li>The replacement charger’s plug matches your existing receptacle, or the receptacle itself is being replaced as part of the electrician’s work.</li>
+</ul>
+<p>If any of these conditions is not met, replacing the charger will not resolve the trip. In that case, continue through the diagnostic sections below.</p>
+<p><em>For confirmed charger replacement on a verified 50A NEMA 14-50 circuit:</em></p>
+<!-- ws-buy-card: level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs -->
+<p>The WenStorm Level 2 Portable Charger is a <strong>fixed 32A</strong> output (not user-adjustable) on a NEMA 14-50 plug. It is not a solution for unresolved wiring, breaker, outlet, or ground-fault problems, and it is not compatible with 30A circuits.</p>
+<hr>
+<h2 id="identify-breaker">Identify your breaker type</h2>
+<p><a href="https://afdc.energy.gov/fuels/electricity-charging-home">Level 2 EV charging</a> in most US homes uses a 240V, 30-60A branch circuit. Look at the tripped breaker at your electrical panel. The label on the breaker itself is the fastest way to identify what type of protection responded:</p>
+<div class="ws-table-wrap">
+<table>
+<thead>
+<tr>
+<th style="padding:10px;text-align:left;vertical-align:top;">Protection type</th>
+<th style="padding:10px;text-align:left;vertical-align:top;">How to identify at the panel</th>
+<th style="padding:10px;text-align:left;vertical-align:top;">Main purpose</th>
+<th style="padding:10px;text-align:left;vertical-align:top;">Common EV-related trip causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px;vertical-align:top;"><strong>Standard breaker</strong></td>
+<td style="padding:10px;vertical-align:top;">No test button. Simple thermal-magnetic device.</td>
+<td style="padding:10px;vertical-align:top;">Overcurrent and short-circuit protection.</td>
+<td style="padding:10px;vertical-align:top;">Charging current exceeding the circuit’s continuous-load rating, undersized circuit for the EVSE, sustained overheating at a loose termination, or a defective breaker.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;"><strong>GFCI breaker</strong></td>
+<td style="padding:10px;vertical-align:top;">“TEST” button, often labeled GFCI. Typically required outdoors or in garages per some jurisdictions.</td>
+<td style="padding:10px;vertical-align:top;">Ground-fault protection (current leaking to ground through an unintended path).</td>
+<td style="padding:10px;vertical-align:top;">Moisture at the vehicle inlet or cable, damaged cable insulation, vehicle-internal insulation issue, or interaction between the EVSE’s own ground-fault protection and the upstream GFCI breaker.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;"><strong>AFCI breaker</strong></td>
+<td style="padding:10px;vertical-align:top;">“TEST” button, often labeled AFCI. Uncommon on 240V 30-60A circuits.</td>
+<td style="padding:10px;vertical-align:top;">Arc-fault protection (unintended arcing from damaged wiring).</td>
+<td style="padding:10px;vertical-align:top;">Damaged conductor insulation, loose termination arcing, or interaction with EVSE switching waveforms on an unusually-protected circuit.</td>
+</tr>
+<tr>
+<td style="padding:10px;vertical-align:top;"><strong>Dual-function AFCI/GFCI</strong></td>
+<td style="padding:10px;vertical-align:top;">“TEST” button, dual-labeled.</td>
+<td style="padding:10px;vertical-align:top;">Both ground-fault and arc-fault protection on the same device.</td>
+<td style="padding:10px;vertical-align:top;">Any of the above. Identification of which fault type triggered may require the manufacturer’s diagnostic LED pattern.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Under <a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NEC 210.12</a>, ordinary dwelling AFCI requirements generally concern 120V, single-phase, 15A and 20A branch circuits — so most Level 2 EV circuits are on a standard or GFCI breaker, not an AFCI. If your EV charger panel says AFCI or dual-function, confirm the breaker type with the manufacturer’s documentation before diagnosing.</p>
+<p>If the panel breaker is still ON but the EVSE stopped charging, this is not a panel-breaker trip. Possible causes include the EVSE’s own internal fault protection, a vehicle-initiated stop, a scheduled charging window completing, or a vehicle-side interruption. See our <a href="/blogs/guides/ev-charger-stopped-charging">EV charger stopped charging diagnostic</a> for the vehicle-side and EVSE-side stop causes.</p>
+<hr>
+<h2 id="causes">Common causes and diagnostic steps</h2>
+<p>Breaker trips during EV charging usually fall into a small number of categories. Work through them in order:</p>
+<ol>
+<li>
+<strong>Charging current exceeds the circuit’s continuous-load ceiling.</strong> A charger configured to draw more than the continuous ceiling for its circuit can trip the breaker on thermal overload. Even if the breaker does not immediately trip, sustained over-rating accelerates insulation and connection wear.</li>
+<li>
+<strong>Undersized circuit for the EVSE.</strong> A 32A EVSE on a 30A circuit is a current mismatch, not an EVSE defect. The fix is matching the EVSE to the circuit — which may mean a different EVSE, a different circuit, or both.</li>
+<li>
+<strong>Loose or overheated termination.</strong> Wire-to-breaker, wire-to-receptacle, or receptacle-to-plug connections that are loose or dirty generate heat during sustained current. The breaker may trip from thermal cascade. Have an electrician torque-check each termination against the breaker and receptacle manufacturer’s spec.</li>
+<li>
+<strong>Damaged conductor insulation.</strong> Nicks, abrasion, or moisture ingress along the branch circuit can produce a ground fault that trips a GFCI breaker but leaves no visible damage at the receptacle.</li>
+<li>
+<strong>Vehicle-internal ground fault.</strong> A ground path inside the vehicle’s onboard charger or charging-port wiring can also trigger a GFCI trip. Testing with a known-good second vehicle on the same circuit helps distinguish vehicle-side from circuit-side faults.</li>
+<li>
+<strong>EVSE-internal fault.</strong> The EVSE’s own cable, control electronics, or handle can develop ground-fault or thermal issues over time. Substitution with a known-good EVSE on the same circuit confirms or rules out the EVSE as the source.</li>
+<li>
+<strong>Defective breaker.</strong> Breakers age. A breaker that trips below its rated current on a known-good load may itself be the problem. Replacement is an electrician task.</li>
+</ol>
+<p>Do not assume the trip is a nuisance trip. Nuisance-trip is a diagnostic conclusion after ruling out real faults, not a starting assumption. Loose terminations, damaged insulation, moisture, EVSE-internal faults, and vehicle-side ground paths are all real-fault categories that can present as “nuisance trips” in isolation.</p>
+<p><strong>Contact your EVSE manufacturer</strong> if the EVSE displays a fault code or diagnostic LED pattern. Record the code, the circumstances of the trip (ambient temperature, humidity, time into the session, state of charge), and have those details ready when you call. The manufacturer’s support team can often distinguish EVSE-internal faults from circuit-side faults based on the code alone.</p>
+<hr>
+<h2 id="electrician">When to stop and call an electrician</h2>
+<p>Stop DIY diagnosis and have a licensed electrician inspect the installation if any of the following apply:</p>
+<ul>
+<li>The breaker has tripped more than twice in a week.</li>
+<li>You see heat, odor, discoloration, melting, or visible damage at the breaker, receptacle, plug, or cable.</li>
+<li>The receptacle feels warm to the touch after charging has been off for several minutes.</li>
+<li>A breaker retrips immediately when reset.</li>
+<li>The installation is older, uses legacy wiring (aluminum branch conductors, pre-1996 receptacles), or has not been inspected for years.</li>
+</ul>
+<p>Do not repeatedly reset a breaker that keeps retripping. Repeated reset attempts can mask a real fault and extend the heat exposure on wiring and connections. Follow your specific EVSE’s owner-manual guidance on restart procedure; there is no universal “reset once and continue” rule, and some EVSEs explicitly require an inspection before any restart. For the broader question of when an EVSE-side stop requires attention, see our <a href="/blogs/guides/ev-charger-stopped-charging">EV charger stopped charging diagnostic</a>.</p>
+<p>What a licensed electrician should verify on a site visit:</p>
+<ul>
+<li>Breaker rating vs. charger continuous-current draw (continuous-load sizing per NEC Article 625.42, which explicitly treats EV charging as a continuous load).</li>
+<li>Receptacle condition and terminations — torque-check against the receptacle manufacturer’s spec.</li>
+<li>Insulation condition along the branch circuit, especially at any points subject to abrasion or moisture.</li>
+<li>Ground-fault protection scheme — whether the upstream breaker, the receptacle, or the EVSE itself provides the primary GFCI protection, and whether they are interacting.</li>
+<li>If applicable, panel load calculation to confirm the branch circuit is appropriately sized for the EV load on top of existing household loads.</li>
+</ul>
+<hr>
+<h2 id="related">Related reading</h2>
+<ul>
+<li>
+<a href="/blogs/guides/ev-charger-stopped-charging">EV Charger Stopped Charging: The Diagnostic Triage</a> — the sibling article for a stopped-charging scenario with the breaker still on.</li>
+<li>
+<a href="/blogs/guides/charge-ev-from-dryer-outlet">EV charging from a dryer outlet</a> — what to do if your charging circuit is a repurposed 10-30 or 14-30 dryer outlet and tripping may be a circuit-size mismatch.</li>
+<li>
+<a href="/blogs/guides/why-is-my-ev-charging-slow">Why Is My EV Charging Slow?</a> — for session-completion issues that are not breaker trips.</li>
+<li>
+<a href="/blogs/guides/why-nema-14-50-outlets-melt-ev-charger">Why NEMA 14-50 outlets melt on EV chargers</a> — the related receptacle overheat failure mode.</li>
+</ul>
+<hr>
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>Is it safe to just reset the breaker and keep charging?</h3>
+<p>Not without identifying why it tripped. A one-time trip during a specific event (a surge, a storm) may not recur. A breaker that trips more than once in a session, retrips immediately on reset, or trips at roughly the same point in each charging session indicates a fault that repeated resets will not resolve.</p>
+<h3>How many trips is too many before calling an electrician?</h3>
+<p>More than twice in a week is the practical threshold. Earlier if you observe any heat, odor, or physical damage. A single reset with no recurrence over the following week is within the range of acceptable outcomes; recurring trips are not.</p>
+<h3>Can an EV charger damage a breaker?</h3>
+<p>Sustained operation at or above the breaker’s continuous ceiling, repeated trip-and-reset cycles, and damp-environment operation all accelerate breaker wear. A breaker that has been tripped frequently should be considered a candidate for replacement as part of any corrective electrical work.</p>
+<h3>Does a Level 1 (120V) charger ever trip the breaker?</h3>
+<p>Yes, especially on a 15A circuit shared with other loads. Level 1 EVSEs typically default to 12A continuous, which is within the 125% continuous-load ceiling on a dedicated 15A circuit but leaves no headroom for any other appliance on the same breaker.</p>
+<h3>What if the breaker only trips during fast charging?</h3>
+<p>If “fast charging” means a higher-current setting on your EVSE, the trip pattern suggests current mismatch — the circuit is not sized for the higher continuous draw. Reduce the EVSE’s current setting (if it has one) to the circuit’s continuous ceiling and observe whether the trip stops recurring.</p>
+<hr>
+<h2 id="sources">Sources</h2>
+<ol>
+<li>
+<a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NFPA 70 (National Electrical Code)</a> — NEC 210.12 (AFCI scope), NEC 210.19(A)(1) and 210.20(A) (continuous-load sizing, 125% rule), NEC Article 625 (EV charging system provisions, 625.42 continuous-load treatment, 625.54 GFCI protection for EVSE receptacles). Consult your local Authority Having Jurisdiction for the adopted edition.</li>
+<li>
+<a href="https://afdc.energy.gov/fuels/electricity-charging-home">U.S. Department of Energy Alternative Fuels Data Center — Charging at Home</a> — residential Level 1 and Level 2 charging reference.</li>
+<li>
+<a href="https://www.nhtsa.gov/recalls">NHTSA Recalls VIN lookup</a> — current recalls affecting EV charging equipment and vehicle-side charging hardware.</li>
+<li>Your specific EVSE’s owner’s manual — authoritative for integrated ground-fault protection, thermal protection behavior, permitted restart procedure, fault-code meanings, and manufacturer support contact.</li>
+<li>Your specific breaker’s manufacturer documentation — authoritative for the device’s designed sensitivity, torque specifications, and any known EVSE interaction patterns.</li>
+</ol>

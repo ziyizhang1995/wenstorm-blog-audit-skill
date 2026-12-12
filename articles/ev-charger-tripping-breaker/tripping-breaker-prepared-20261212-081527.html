@@ -1,0 +1,213 @@
+<style>
+.ws-table-wrap table{display:table !important;overflow-x:visible !important;min-width:0 !important;width:100% !important;table-layout:fixed !important;}
+.ws-table-wrap th,.ws-table-wrap td{white-space:normal !important;word-break:break-word !important;overflow-wrap:anywhere !important;vertical-align:top;}
+</style>
+<h2>TL;DR</h2>
+<p>Before you can diagnose why your EV-charging breaker tripped, you need to know what kind of breaker actually tripped. Standard thermal-magnetic breakers, GFCI breakers, AFCI breakers, dual-function AFCI/GFCI breakers, and the EVSE's own internal fault protection all shut off charging in similar-looking ways, but each responds to a different type of fault and points at different causes. This guide walks through how to identify the trip type, the most common causes for each, and when to stop DIY-restarting.</p>
+<p><strong>Safety notice:</strong> If your EV charger keeps tripping the breaker, stop charging and have the circuit checked by a licensed electrician. Do not repeatedly reset the breaker. Stop using the circuit immediately if you notice heat, odor, discoloration, melting, or visible damage.</p>
+<hr>
+<h2>First, Identify What Type of Breaker Tripped</h2>
+<p><a href="https://afdc.energy.gov/fuels/electricity-charging-home">Level 2 EV charging</a> in most US homes uses a 240V, 30-60A branch circuit. That combination sits outside the scope of the <a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NEC 210.12</a> ordinary dwelling AFCI requirements, which generally concern 120V, single-phase, 15A and 20A branch circuits. Some readers with a Level 1 (120V) charging setup or with an unusual installation may have AFCI protection on the circuit; most Level 2 owners do not.</p>
+<p>Look at the tripped breaker at your electrical panel. The label on the breaker itself is the fastest way to identify what type of protection responded:</p>
+<div class="ws-table-wrap"><table>
+<thead>
+<tr>
+<th>Protection type</th>
+<th>How to identify at the panel</th>
+<th>Main purpose</th>
+<th>Common EV-related trip causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard breaker</strong></td>
+<td>No test button. Simple thermal-magnetic device.</td>
+<td>Overcurrent and short-circuit protection.</td>
+<td>Charging current that exceeds the circuit's continuous-load rating, undersized circuit for the EVSE, sustained overheating at a loose termination, or a defective breaker.</td>
+</tr>
+<tr>
+<td><strong>GFCI breaker</strong></td>
+<td>Labeled "GFCI" on the face; has a small TEST button.</td>
+<td>Personnel protection from current leaking outside the intended path (line-to-ground faults).</td>
+<td>Moisture in the receptacle or connector, insulation fault, wiring error, EVSE or vehicle fault, or documented interaction with the EVSE's own integrated ground-fault protection.</td>
+</tr>
+<tr>
+<td><strong>AFCI breaker</strong></td>
+<td>Labeled "AFCI" on the face; has a TEST button.</td>
+<td>Detection of hazardous arc signatures in the branch wiring.</td>
+<td>Damaged conductor or compromised insulation in the branch run, loose or arcing terminations, or documented electronic-load incompatibility with the specific AFCI model.</td>
+</tr>
+<tr>
+<td><strong>Dual-function AFCI/GFCI breaker</strong></td>
+<td>Labeled "AFCI/GFCI" or "Dual-Function"; has a TEST button. May distinguish which protection tripped via a small indicator flag or LED.</td>
+<td>Combined arc-fault + ground-fault protection.</td>
+<td>Any of the causes above; requires reading the indicator to know which mode tripped.</td>
+</tr>
+<tr>
+<td><strong>EVSE internal fault protection</strong></td>
+<td>Not at the panel. Indicated by a status LED or fault code on the EVSE control box itself; the panel breaker stays ON.</td>
+<td>Equipment-specific fault detection integrated into the EVSE per UL requirements.</td>
+<td>Integrated ground-fault detection, over-temperature at the plug, relay or connector fault, or internal EVSE failure.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the panel breaker is still ON but the EVSE stopped charging, this is not a panel-breaker trip. It is an EVSE internal fault event. See our<span> </span><a href="/blogs/guides/ev-charger-stopped-mid-session">EV charger stopped mid-session diagnostic</a><span> </span>for the vehicle-side and EVSE-side stop causes.</p>
+<p>If the panel breaker is in the middle "tripped" position or fully at OFF, this is a panel-breaker trip. The rest of this article addresses that scenario.</p>
+<hr>
+<h2>Is Your EV Circuit Really on an AFCI?</h2>
+<p>Under the current NEC framework for dwelling units, AFCI protection ordinarily applies to specified 120V, single-phase, 15A and 20A branch circuits. A typical Level 2 EV charging circuit (240V, 30-60A) sits outside that scope, so most Level 2 EV owners do not have AFCI protection on the charging branch. Local amendments, unusual installations, and some jurisdictions may differ, and your specific installation is what matters.</p>
+<p>What most Level 2 EV circuits DO have or should have in current installations:</p>
+<ul>
+<li>
+<strong>Standard thermal-magnetic breaker</strong><span> </span>sized to the branch circuit rating (30A, 40A, 50A, or 60A depending on the EVSE and installation).</li>
+<li>
+<strong>GFCI protection at the receptacle, in some current NEC editions and installations</strong>, particularly where the receptacle serves an EV charger in specified locations covered by NEC 625.54 and related provisions. The exact scope and any interaction with the EVSE's integrated ground-fault protection is worth confirming with your locally adopted code and a licensed electrician.</li>
+<li>
+<strong>EVSE-integrated ground-fault protection</strong>, which is a UL requirement inside the EVSE itself and is a separate protection layer from any GFCI breaker upstream.</li>
+</ul>
+<p>Level 1 charging on a 120V outlet is a different situation. Level 1 EV charging typically uses a standard 15A or 20A branch circuit, which may fall inside the ordinary AFCI scope depending on the location and adopted code.</p>
+<p>If you are unsure what your specific installation has, a licensed electrician can identify each protection device in the panel and downstream, document the manufacturer and model of each breaker, and confirm what the locally adopted code requires for your specific circuit.</p>
+<hr>
+<h2>The Most Common EV Charger Breaker-Trip Causes</h2>
+<p>Ordered by rough frequency in typical Level 2 residential installations. Which of these applies depends on which type of breaker actually tripped (see the identification table above).</p>
+<h3>Standard-breaker (overcurrent) trips</h3>
+<ul>
+<li>
+<strong>Charging current exceeds the circuit's continuous-load rating.</strong><span> </span>Under NEC 210.19(A)(1) and 210.20(A), branch circuits must be sized for 125% of the continuous load. The practical result: continuous EV current is capped at 80% of the breaker rating: 24A on 30A, 32A on 40A, 40A on 50A, 48A on 60A. An EVSE incorrectly configured to draw more than the continuous ceiling for its circuit will eventually trip the breaker.</li>
+<li>
+<strong>Undersized circuit for the EVSE.</strong><span> </span>A 32A EVSE on a 30A circuit is a configuration error; the EVSE will draw more than the 24A continuous limit for a 30A circuit and the breaker will eventually respond.</li>
+<li>
+<strong>Sustained overheating at a loose termination.</strong><span> </span>Loose or resistive connections at the receptacle, breaker terminal, or any splice can raise local temperature under sustained EV load. Depending on the specific damage, this may eventually cause a thermal trip, but the breaker is not a temperature monitor for the receptacle. Some overheating events damage the receptacle without ever tripping the breaker. See our<span> </span><a href="/blogs/guides/why-nema-14-50-outlets-melt-ev-charger">receptacle melt guide</a><span> </span>for the underlying failure mechanism.</li>
+<li>
+<strong>Shared branch circuit with another significant load.</strong><span> </span>If the receptacle is on the same branch circuit as a large appliance (dryer, oven, water heater), simultaneous use can push total current above the continuous ceiling.</li>
+<li>
+<strong>Defective breaker at end of service life.</strong><span> </span>Circuit breakers, including standard breakers, have a service life. A very old breaker or one that has repeatedly tripped over years can develop mechanical or electronic characteristics that change its trip point. Determination requires manufacturer diagnostic procedures and electrician testing.</li>
+</ul>
+<h3>GFCI-breaker trips</h3>
+<ul>
+<li>
+<strong>Moisture at the receptacle, plug, or connector.</strong><span> </span>Common in outdoor or garage-adjacent installations, especially on rainy days. Weather-protective enclosures matter.</li>
+<li>
+<strong>Insulation fault in the branch wiring, EVSE cable, or vehicle charge port.</strong><span> </span>A compromised conductor allowing current to leak to ground is a real fault event, not a nuisance.</li>
+<li>
+<strong>Wiring error.</strong><span> </span>Reversed connections, missing ground bond, or incorrect neutral routing (where applicable) can produce a leakage signature the GFCI catches.</li>
+<li>
+<strong>Documented interaction between an upstream GFCI breaker and the EVSE's integrated ground-fault protection.</strong><span> </span>NFPA and industry documentation have noted unwanted-tripping concerns in some panel and product combinations where both an upstream GFCI and the EVSE's own integrated ground-fault protection are present. This is a real diagnostic category, and it warrants a licensed-electrician evaluation of the specific breaker + EVSE combination rather than a DIY workaround.</li>
+<li>
+<strong>Aging or damaged GFCI breaker at end of service life.</strong><span> </span>Similar to a standard breaker, a GFCI can drift in sensitivity over years.</li>
+</ul>
+<h3>AFCI-breaker trips (uncommon on typical Level 2 EV circuits, more common on Level 1 or unusual installations)</h3>
+<ul>
+<li>
+<strong>Damaged conductor or compromised insulation in the branch run.</strong><span> </span>Nail-punctured cable, rodent damage, or physical damage from a subsequent trade can produce electrical signatures the AFCI catches. Depending on the damage, this may present as an arc, a partial ground fault, or a combination.</li>
+<li>
+<strong>Loose or arcing termination at the receptacle, breaker, or splice.</strong><span> </span>A loose set-screw producing intermittent contact under load can generate the series-arc signature the AFCI is designed to detect.</li>
+<li>
+<strong>Documented electronic-load incompatibility.</strong><span> </span>Some electronic devices can generate electrical noise that specific AFCI designs interpret as an arc signature. Whether this applies to your specific EVSE and your specific AFCI is a device-specific question that requires manufacturer documentation and, ideally, breaker-manufacturer confirmation.</li>
+</ul>
+<p>Note the ordering above: for GFCI trips on an EV circuit, moisture and real faults are the primary categories; for AFCI trips, physical damage and loose terminations are primary. The article's previous version overweighted the "sustained EV current interpreted as arc" framing, which is a possible category only when documented for the specific breaker and equipment, not a starting assumption.</p>
+<hr>
+<h2>The Diagnostic Path</h2>
+<p>For any breaker trip on an EV charging circuit:</p>
+<ol>
+<li>
+<strong>Identify the breaker type</strong><span> </span>from the label on the breaker face (standard, GFCI, AFCI, or dual-function) per the table above.</li>
+<li>
+<strong>Read any trip indicator</strong><span> </span>on the breaker face. Dual-function breakers may have a small flag or LED that distinguishes which protection responded. Note the state before resetting.</li>
+<li>
+<strong>Inspect the receptacle and connections visible from outside the panel</strong><span> </span>for any of these stop-immediately signals: discoloration around any prong hole, burning smell, smoke, warm-to-uncomfortable-touch receptacle face, or a plug that wobbles noticeably when inserted. Any of these means stop, turn the branch breaker fully OFF at the panel, and get a licensed electrician evaluation before further use.</li>
+<li>
+<strong>If the visible-damage inspection is clear</strong>, reset the breaker once and observe. Do not repeatedly reset a breaker that retrips within seconds; that pattern is more likely a real fault than a nuisance trip and warrants electrician evaluation.</li>
+<li>
+<strong>If the trip recurs</strong>, stop DIY-restarting and get a licensed electrician to identify the trip cause. Recurring trips are the diagnostic signal; a single trip that clears cleanly and does not recur is often not diagnostic in isolation.</li>
+</ol>
+<p>There is no code-defined calendar rule for how many trips justify escalation. The Siemens field diagnostic guidance and standard electrician practice both point at identifying the trip cause after any unexplained protective trip, and never repeatedly resetting a breaker that retrips. Use your judgment on how long to observe after a single event; if you are unsure, get an electrician to evaluate.</p>
+<hr>
+<h2>What a Licensed Electrician Should Verify</h2>
+<p>For a repeat breaker-trip pattern on an EV charging circuit, the electrician's evaluation typically includes:</p>
+<ul>
+<li>
+<strong>Confirm the breaker type and read any trip indicator.</strong><span> </span>The starting point for any diagnostic.</li>
+<li>
+<strong>Termination tightness at every conductor connection used by the specific circuit.</strong><span> </span>Receptacle terminals, breaker terminals, splices, junction boxes, equipment-grounding conductor terminations, and neutral wiring where present. (Many 240V EVSEs do not use a neutral conductor at all; verify the specific circuit's configuration.)</li>
+<li>
+<strong>Visible arc-damage inspection at each termination.</strong><span> </span>Discoloration or burn marks indicate a real fault event, not a nuisance trip.</li>
+<li>
+<strong>Conductor type, gauge, and CU/AL terminal compatibility.</strong><span> </span>Verify the receptacle terminals are approved for the conductor material and are correctly torqued. Aluminum conductors are not automatically unsafe when the termination and installation are correct for the material, but a legacy small-gauge solid-aluminum branch-circuit installation warrants specific evaluation.</li>
+<li>
+<strong>Insulation resistance of the branch conductors.</strong><span> </span>Where warranted, an insulation-resistance test can identify a conductor that has been physically damaged and is arcing to ground or between conductors.</li>
+<li>
+<strong>Circuit sizing vs EVSE continuous rating.</strong><span> </span>Confirm the EVSE's configured continuous output is at or below 80% of the breaker rating (24A on 30A, 32A on 40A, 40A on 50A, 48A on 60A).</li>
+<li>
+<strong>Moisture ingress inspection.</strong><span> </span>Especially for outdoor or garage-adjacent installations that trip GFCI protection.</li>
+<li>
+<strong>Upstream GFCI + EVSE-integrated GFCI interaction.</strong><span> </span>Where both are present and repeat trips occur, the specific breaker + EVSE combination warrants evaluation.</li>
+<li>
+<strong>Breaker manufacturer diagnostic procedure.</strong><span> </span>Some breaker manufacturers publish diagnostic procedures for their specific models; the electrician can apply those before concluding the breaker is defective.</li>
+</ul>
+<p>The order matters: identify the trip type first, then rule out real fault events (wiring, terminations, insulation, moisture) before concluding a nuisance-trip or defective-breaker diagnosis. Removing or bypassing protection to make trips go away, without first ruling out real faults, defeats the purpose of the protection and can leave a real fire risk in place.</p>
+<hr>
+<h2>What NOT to Do</h2>
+<ul>
+<li>
+<strong>Do not repeatedly reset a breaker that trips within seconds of reset</strong><span> </span>on the same load. That pattern is more likely a real fault than a nuisance trip.</li>
+<li>
+<strong>Do not use a physical hold-down or tape</strong><span> </span>to prevent the breaker from tripping. This defeats every protective function of the breaker.</li>
+<li>
+<strong>Do not replace a protection breaker with a non-protection breaker</strong><span> </span>to stop tripping unless a licensed electrician has confirmed the code that applies to your specific installation does not require that protection AND has ruled out any real fault in the circuit.</li>
+<li>
+<strong>Do not assume the EVSE is at fault.</strong><span> </span>The EVSE, the circuit wiring, the terminations, the breaker itself, moisture, and the vehicle can all contribute. A licensed electrician can evaluate the specific combination.</li>
+<li>
+<strong>Do not assume the trip is a nuisance trip.</strong><span> </span>Nuisance trip is a diagnostic conclusion after ruling out real faults, not a starting assumption.</li>
+</ul>
+<hr>
+<p><strong>If your electrician inspects the installation and recommends replacing the EVSE with a listed portable Level 2 charger</strong> — a narrow outcome that only applies after the diagnosis above rules out circuit, breaker, and wiring faults — the WenStorm Level 2 Portable Charger is the compatible option for a dedicated NEMA 14-50 outlet on a suitable 50A branch.</p>
+<!-- ws-buy-card: level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs -->
+<p>Most breaker trips are not caused by the EVSE. Do not replace the charger before an electrician has inspected the circuit.</p>
+<hr>
+<h2>Related Reading</h2>
+<ul>
+<li>
+<a href="/blogs/guides/ev-charger-stopped-mid-session">EV Charger Stopped Mid-Session: The Diagnostic Triage</a><span> </span>— the sibling article for a stopped-charging scenario where the panel breaker did NOT trip (vehicle-side and EVSE-side causes)</li>
+<li>
+<a href="/blogs/guides/why-nema-14-50-outlets-melt-ev-charger">Why NEMA 14-50 Outlets Melt with EV Chargers</a><span> </span>— receptacle-thermal failure mechanism</li>
+<li>
+<a href="/blogs/guides/charge-ev-from-dryer-outlet">Can You Charge an EV From a Dryer Outlet? 14-30 vs 10-30</a><span> </span>— receptacle grounding and adapter signaling</li>
+<li>
+<a href="/blogs/guides/why-is-my-ev-charging-slow">Why Is My EV Charging Slowly?</a><span> </span>— the diagnostic for slow-but-completing sessions</li>
+<li>
+<a href="https://forum.wenstormcharge.com/threads/has-anyone-had-a-software-update-wipe-their-charge-schedule-without-warning">Forum: has anyone had a software update wipe their charge schedule without warning?</a> — real owner reports</li>
+</ul>
+<hr>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Is my EV charger tripping an AFCI or a GFCI?</strong></p>
+<p>Most 240V Level 2 EV charging circuits in typical US dwellings are on a standard thermal-magnetic breaker or a GFCI breaker, not an AFCI breaker. NEC 210.12 AFCI provisions generally concern 120V, single-phase, 15A and 20A branch circuits. Level 1 (120V) EV charging setups and some unusual 240V installations may have AFCI protection. The label on the tripped breaker at your panel is the fastest way to know. If unsure, a licensed electrician can identify each protection device in the panel.</p>
+<p><strong>Can I replace my EV branch breaker with a non-protection breaker to stop the tripping?</strong></p>
+<p>Only if your locally adopted NEC edition and your local AHJ's interpretation do not require the specific protection for that circuit AND a licensed electrician has evaluated the circuit and confirmed there is no real fault. Removing protection without first ruling out a real fault leaves a fire or shock risk in place. The correct fix is usually to identify and resolve the actual cause of the trip, not to remove the protection.</p>
+<p><strong>My electrician says it is a nuisance trip. Is that safe?</strong></p>
+<p>Nuisance trip is a diagnostic conclusion, not a starting assumption. The conclusion is safe when the electrician has documented what was tested, what real fault causes were ruled out, and why the specific breaker and EVSE combination has a documented pattern of nuisance tripping. Ask the electrician to document that reasoning. That documentation matters if the trip pattern returns and if any insurance or warranty question arises later.</p>
+<p><strong>Will a breaker trip damage my EV or my EVSE?</strong></p>
+<p>A properly designed EVSE is designed to interrupt charging cleanly when its supply is cut and to resume cleanly when supply is restored. A single breaker trip is not likely to damage a properly designed EVSE or the vehicle. Repeated trips warrant investigation for safety and reliability reasons.</p>
+<p><strong>The breaker did not trip but my EV stopped charging. What now?</strong></p>
+<p>That is an EVSE-internal or vehicle-side stop event, not a panel-breaker trip. Read any EVSE status LED or fault code, and read the vehicle-reported stop reason on the dashboard or app. See our<span> </span><a href="/blogs/guides/ev-charger-stopped-mid-session">EV charger stopped mid-session diagnostic</a><span> </span>for that scenario.</p>
+<p><strong>How many trips is too many before I should call an electrician?</strong></p>
+<p>There is no code-defined threshold. Standard electrician practice is to identify the trip cause after any unexplained protective trip, and to never repeatedly reset a breaker that retrips within seconds. If the trip recurs on the same load pattern, get an electrician to identify the cause. If you notice any visible damage, burning smell, smoke, or unusual heat at the receptacle at any point, stop immediately and get an electrician regardless of trip count.</p>
+<hr>
+<h2>Summary</h2>
+<p>An EV charger tripping the breaker is worth taking seriously the second time it happens on the same load pattern. The starting point is identifying what type of breaker actually tripped, because standard, GFCI, AFCI, and dual-function breakers each respond to different fault types and point at different causes. Most Level 2 EV circuits are on a standard or GFCI breaker rather than an AFCI. Rule out real fault events (wiring, terminations, insulation, moisture) before concluding a nuisance-trip diagnosis. Do not repeatedly reset a breaker that retrips, and stop the circuit immediately if there is any visible damage, burning smell, or unusual heat.</p>
+<hr>
+<h2>Sources</h2>
+<ol>
+<li>NEC 210.12 — Arc-fault circuit-interrupter protection provisions (National Electrical Code, current edition; consult your local Authority Having Jurisdiction for the adopted edition and any local amendments). Under ordinary dwelling AFCI rules, coverage generally concerns specified 120V, single-phase, 15A and 20A branch circuits.</li>
+<li>NEC 210.19(A)(1) and 210.20(A) — Continuous-load sizing rules (125% of continuous load; 80% ceiling as the mathematical result).</li>
+<li>NEC Article 625 — EV charging system installation provisions, including 625.42 which explicitly treats EV charging as a continuous load and 625.54 which addresses GFCI protection for EVSE receptacles.</li>
+<li><a href="https://link.nfpa.org/publications/70/2026/chapters/2/articles/210">NFPA — Current NEC Article 210 online reference</a></li>
+<li><a href="https://captaincode2023.leviton.com/node/311">Leviton captain code reference — 2023 NEC 210.12 AFCI provisions</a></li>
+<li><a href="https://captaincode2023.leviton.com/node/357">Leviton captain code reference — NEC 625.40 and 625.42 EV charging continuous-load provisions</a></li>
+<li>
+<a href="https://assets.new.siemens.com/siemens/assets/api/uuid%3Ad10cec71-f518-4f35-83c4-cd40e8c308ab/afci-gfci-guide-compressed.pdf">Siemens AFCI/GFCI diagnostic guide</a><span> </span>— identification and diagnostic procedure reference</li>
+<li>Manufacturer documentation for your specific breaker model — authoritative for the specific device's designed sensitivity and any known interaction patterns.</li>
+<li>Manufacturer documentation for your specific EVSE — authoritative for integrated ground-fault protection, thermal protection, and interaction patterns with upstream circuit-protection devices.</li>
+</ol>
+<hr>
+<p><em>Marcus Chen is a WenStorm editorial persona for electrical-safety content. Content is educational, not electrical or insurance advice. This article has not been reviewed by a licensed electrician prior to publication. Consult a licensed electrician for any recurring breaker trip on a specific EV charging circuit.</em></p>
