@@ -1,0 +1,205 @@
+# WenStorm citation-ready verified facts.
+# Sources: live Shopify product pages, official manufacturer docs, NEC code, NHTSA records.
+# Project memories at ~/.claude/projects/-Users-kaikaixin-wenstorm-migration/memory/project_*_verified_facts.md
+# are the first-check source and should be re-synced into this file when they change.
+#
+# Each fact MUST include: value, applies_to, source, last_verified, confidence, safe_to_publish.
+# Never treat old reports, model memory, or drafts as the final source.
+#
+# Format:
+#   fact_id (unique kebab-case)
+#     value: single factual claim as it would appear in copy
+#     applies_to: product / vehicle / market / standard scope
+#     source: URL (primary) OR internal file path OR memory file name
+#     last_verified: YYYY-MM-DD
+#     confidence: HIGH | MEDIUM | LOW
+#     safe_to_publish: true | false (false = requires further verification before use in live copy)
+#     notes: optional — scope boundaries, gotchas, deprecated phrasings to avoid
+
+wenstorm-portable-l2-warranty:
+  value: "2 years (24 months)"
+  applies_to: "WenStorm 32A Portable Level 2 Charger (NEMA 14-50, J1772 or NACS)"
+  source: "https://www.wenstormcharge.com/pages/return-policy"
+  last_verified: "2026-07-28"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "URL /pages/return-refund-policy is 404 — do NOT use. Visible policy body is 24 months; stale meta description still reads 12-month — flag theme-side separately."
+
+wenstorm-portable-l2-amperage:
+  value: "32A / 7.7 kW maximum nominal at 240V"
+  applies_to: "WenStorm US 32A Level 2 Portable EV Charger (J1772 and NACS)"
+  source: "https://www.wenstormcharge.com/products/level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs"
+  last_verified: "2026-12-12"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "Owner-approved marketing spec: 240V, 32A, 7.7 kW maximum nominal."
+
+wenstorm-portable-l2-range-per-hour:
+  value: "Adds approximately 25–35 miles of range per charging hour for efficient EVs"
+  applies_to: "WenStorm US 32A Level 2 Portable EV Charger (J1772 and NACS)"
+  source: "Owner-approved marketing spec (2026-12-12). See .claude/skills/_shared/product_spec_references.yaml for the full approved customer-facing wording."
+  last_verified: "2026-12-12"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: |
+    Treat as an estimate, not a guarantee or a measured product specification.
+    Standard customer-facing wording (verbatim):
+    "Adds approximately 25–35 miles of range per charging hour for efficient EVs,
+    depending on vehicle efficiency and charging conditions."
+    Actual range added may be lower depending on the vehicle, onboard charger capacity,
+    available power, and charging losses. Vehicle-specific estimates are allowed when
+    supported by manufacturer documentation or labelled WenStorm calculations with
+    inputs shown. Do not publish a different generic range for this product.
+
+wenstorm-portable-l2-plug:
+  value: "Fixed NEMA 14-50 plug; not hardwireable; plug is not user-swappable"
+  applies_to: "WenStorm 32A Portable Level 2 Charger"
+  source: "https://www.wenstormcharge.com/products/level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+wenstorm-portable-l2-cable:
+  value: "25 ft cable, J1772 or NACS connector selectable at order"
+  applies_to: "WenStorm 32A Portable Level 2 Charger"
+  source: "https://www.wenstormcharge.com/products/level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+wenstorm-l1-charger:
+  value: "16A on NEMA 5-15 (120V); $169.99"
+  applies_to: "WenStorm Level 1 Portable EV Charger"
+  source: "memory:project_wenstorm_l1_charger_facts"
+  last_verified: "2026-09-11"
+  confidence: MEDIUM
+  safe_to_publish: false
+  notes: "Scenario A auto-derating claim is LOAD-BEARING on product page — engineering must confirm before publish per memory. Flag before using in blog copy."
+
+wenstorm-no-dryer-adapters:
+  value: "WenStorm does NOT recommend dryer-outlet (14-30, 10-30) adapters for the 32A portable; 30A circuits only permit 24A continuous EV load"
+  applies_to: "WenStorm 32A Portable Level 2 Charger"
+  source: "NEC continuous-load 80% rule + no listed derating accessory on product page"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+wenstorm-extension-cable-32a:
+  value: "32A extension cable uses 10 AWG; 50A uses 2×8 AWG"
+  applies_to: "WenStorm J1772 extension cables"
+  source: "memory:project_wenstorm_extension_cable_verified_facts (2026-09-04)"
+  last_verified: "2026-09-04"
+  confidence: HIGH
+  safe_to_publish: true
+
+wenstorm-extension-cable-ul:
+  value: "UL-US-2407470-0 (UL 2263 EV Cable, models EVE/EVJE); IP66"
+  applies_to: "WenStorm J1772 extension cables"
+  source: "memory:project_wenstorm_extension_cable_verified_facts"
+  last_verified: "2026-09-04"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "Do NOT relabel as UL Recognition; do NOT cite NEC 310.16; do NOT use NHTSA framing (per memory — these framing errors killed blog #98 v1)."
+
+tesla-mobile-connector-gen2-14-50:
+  value: "32A on NEMA 14-50 adapter + Tesla Gen 2 Mobile Connector"
+  applies_to: "Tesla Model 3, Y, S, X (NACS native)"
+  source: "https://www.tesla.com/support/charging/mobile-connector"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+wenstorm-nema-14-50-adapter-tesla-compatibility:
+  value: "Compatible with Tesla Model 3, Y, S, X using: Gen 2 Mobile Connector, Gen 3 Mobile Connector, Wall Connector (plug-in option), Universal Wall Connector (NACS and J1772 pigtail). NOT compatible with Gen 1 Mobile Connector or non-Tesla EVSEs."
+  applies_to: "WenStorm NEMA 14-50P Adapter (product handle: tesla-gen-2-mobile-connector-nema-14-50p-adapter)"
+  source: "WenStorm product page body_html, verified 2026-10-28"
+  last_verified: "2026-10-28"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "CORRECTS prior statement in project_ev_2026_hard_facts memory and in /blogs/guides/nema-14-50-ev-charger-guide (EXP-002) that said 'Gen 2 only'. Product page explicitly supports Gen 3 Mobile Connector + Wall Connectors. Product handle still contains 'gen-2' in slug for historical reasons; the title says 'for Tesla Gen 2 Mobile Connector' but body copy lists wider compatibility — handle/title should probably be updated separately but current body copy is the authoritative compatibility list."
+
+tesla-mobile-connector-current-bundle:
+  value: "Current retail bundle ~$300, includes NEMA 5-15 AND NEMA 14-50 adapters"
+  applies_to: "Tesla Gen 2 Mobile Connector"
+  source: "memory:project_tesla_mobile_connector_verified_facts + Tesla retail page"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+tesla-mobile-connector-additional-adapters:
+  value: "NEMA 14-30, 10-30, 6-50, TT-30 adapters are supported but sold separately by Tesla"
+  applies_to: "Tesla Gen 2 Mobile Connector"
+  source: "https://www.tesla.com/support/charging/mobile-connector"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+tesla-2016-recall:
+  value: "2016 recall covered 14-30, 10-30, 6-50 adapters (NOT 14-50)"
+  applies_to: "Tesla Mobile Connector adapters, 2016 recall only"
+  source: "NHTSA campaign 16E-091 (6,729 units) — memory:project_nhtsa_ev_charging_recalls"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+tesla-extension-cord-restriction:
+  value: "Tesla documents prohibit extension cords with the Mobile Connector; the restriction does NOT change by lowering amperage or increasing wire gauge"
+  applies_to: "All Tesla Gen 2 and Gen 3 Mobile Connectors"
+  source: "https://www.tesla.com/support/charging"
+  last_verified: "2026-10-01"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "Preserve this prohibition verbatim; do not provide workarounds in editorial content."
+
+tt-30-outlet-type:
+  value: "TT-30 is 120V 30A (travel-trailer outlet), NOT 240V Level 2"
+  applies_to: "TT-30 campground outlets, RV parks"
+  source: "NEMA receptacle standard + NEC Article 625"
+  last_verified: "2026-10-05"
+  confidence: HIGH
+  safe_to_publish: true
+  notes: "Common misclassification in competitor articles — never treat TT-30 as Level 2."
+
+nec-625-80-percent-rule:
+  value: "NEC Article 625 caps continuous EV charging at 80% of circuit's rated capacity (so a 50A circuit allows 40A continuous)"
+  applies_to: "US residential EV charging"
+  source: "NFPA 70 / NEC 625.17 (https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70)"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+emporia-pro-amperage:
+  value: "40A plug-in, 48A hardwired; launched April 2025; requires 24+ inch wall mount"
+  applies_to: "Emporia Pro Level 2 Charger"
+  source: "https://www.emporiaenergy.com/products/emporia-pro — memory:project_emporia_pro_verified_facts"
+  last_verified: "2026-07-23"
+  confidence: HIGH
+  safe_to_publish: true
+
+electrify-america-ea-no-adapters:
+  value: "Electrify America does not accept third-party adapters for non-Tesla Supercharging; credit/debit guest payment is available at pedestals"
+  applies_to: "Electrify America public charging network"
+  source: "memory:project_electrify_america_verified_facts (2026-08-24)"
+  last_verified: "2026-08-24"
+  confidence: HIGH
+  safe_to_publish: true
+
+# BOUNDARY CLAIMS — things WenStorm has NOT verified and must not claim without specific evidence
+__unsupported_claims:
+  - "'eliminates outlet failure' — NEVER make this claim about WenStorm products; outlet failure is a receptacle/wiring issue, not solvable by charger design"
+  - "Universal vehicle compatibility — do not list all vehicle makes as compatible without per-SKU verification"
+  - "Independent third-party testing — WenStorm's own tests are NOT independent; do not describe them as such"
+  - "FAQPage rich results — Google removed these May 2026; do NOT recommend as SEO lever"
+  - "Google recrawl within 24-72h — actual recrawl is days-to-weeks per project_ev_2026_hard_facts"
+  - "?utm_source=openai is NOT an authority signal — it's just a click-tag"
+  - "Federal EV tax credit — EXPIRED Sept 30 2025; do not reference as current"
+  - "§30C charger credit — ENDED June 30 2026; do not reference as current"
+
+# PRODUCT HANDLES in current Shopify catalog (for buy-box markers + internal links)
+__product_handles:
+  level-2-portable:  "level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs"
+  level-1-portable:  "level-1-portable-ev-charger-16a-nema-5-15"
+  j1772-extension-25ft:  "25ft-j1772-extension-cable"
+  nacs-extension:  "nacs-extension-cable"
+  airbnb-host-kit: "airbnb-host-kit-240v-32a-holder"
+  bundle-kit-lineup-catalog: "memory:project_wenstorm_bundle_inventory"

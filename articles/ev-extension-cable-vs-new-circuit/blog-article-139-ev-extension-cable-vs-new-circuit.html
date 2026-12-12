@@ -1,0 +1,148 @@
+<h2>TL;DR</h2>
+<p>If your electrical panel (or existing EV outlet) is roughly <strong>25 feet or less</strong> from where you park, a UL-rated J1772 EV extension cable paired with your existing Level 2 charger is usually the right answer and costs $150&ndash;$350. <strong>Beyond about 50 feet</strong>, installing a new dedicated 240V circuit to the garage is the honest recommendation &mdash; EV supply equipment is designed around a fixed cord length (SAE J1772 and manufacturer guidance), and extending too far drops voltage and adds heat even with a properly rated cable. Between 25 and 50 feet, it depends on your EVSE&rsquo;s amperage, the wire-gauge match, and whether your EVSE manufacturer explicitly permits plug-in extension.</p>
+
+<h2 id="situations">Which situation describes you?</h2>
+<p>Measure the actual routed path (not straight-line) from your outlet or panel to where you park. Pick the row that matches, then follow the next step.</p>
+<table style="table-layout:fixed; width:100%; border-collapse:collapse;">
+<colgroup><col style="width:38%;"><col></colgroup>
+<thead><tr>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">Your situation</th>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">Right next step</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;"><strong style="color:#ffffff;">Outlet is 10&ndash;25 ft from your parked car</strong></td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">A properly rated 21&ndash;25 ft J1772 extension is usually the fastest, cheapest fix. Verify your EVSE manufacturer permits extensions (some do not).</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;"><strong style="color:#ffffff;">Outlet is 25&ndash;50 ft from your parked car</strong></td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">An extension can still work, but match the cable&rsquo;s wire gauge to your EVSE&rsquo;s continuous amperage (40A or 48A needs 8 AWG or thicker). Weigh the extension against a new circuit at this length.</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;"><strong style="color:#ffffff;">Outlet / panel is 50&ndash;100 ft from your parked car</strong></td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Running a new dedicated 240V circuit to the garage is the correct answer. Chaining extensions is not safe. A licensed electrician quote is typically $1,500&ndash;$5,000 depending on route, panel capacity, and local labor.</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;"><strong style="color:#ffffff;">Outlet / panel is 100+ ft away</strong></td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">This is usually a service-upgrade or sub-panel conversation, not just a circuit install. Ask a licensed electrician to run a load calculation before quoting.</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;"><strong style="color:#ffffff;">You rent and cannot install a new circuit</strong></td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Neither option applies as written. See the <a href="/blogs/guides/apartment-charging">apartment &amp; condo charging guide</a> and local &ldquo;right to charge&rdquo; statutes.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="measure">How to measure the real distance</h2>
+<p>The number that matters is the <em>routed</em> cable path &mdash; not the straight-line distance from the outlet to the car. Walk the route you&rsquo;d actually run the cable: along a wall, around a doorway, past a workbench. Add roughly 10% for slack so the cable isn&rsquo;t pulled taut at the connectors. For most single-garage setups this is 1.5&ndash;2x the straight-line distance; for detached garages or outdoor runs it can be more.</p>
+<p>Two common surprises: panels mounted on the far interior wall of a house add the width of the house to the run, and outlets rough-in&rsquo;d for a dryer or RV may be positioned for that appliance&rsquo;s cord geometry, not an EV&rsquo;s charge-port location.</p>
+
+<h2 id="voltage-drop">Why distance matters: voltage drop, heat, and manufacturer limits</h2>
+<p>EV supply equipment (EVSE) is designed around a specific cord length &mdash; typically 20&ndash;25 ft for portable Level 2 chargers and 18&ndash;25 ft for hardwired wall units. The National Electrical Code&rsquo;s informational recommendation in <a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NEC 215.2(A)(3)(b)</a> is to keep combined feeder + branch voltage drop under 5% (3% on the branch alone) for performance reasons. At 32A continuous over 50 feet of 10 AWG copper, voltage drop is roughly 3%; over 50 feet of 8 AWG it drops to about 2%. Push to 48A and 50 feet on 10 AWG and the drop exceeds 4% &mdash; enough that some EVSEs will down-throttle or the car will show a slower charge rate than expected.</p>
+<p>Voltage drop is not the only concern. Heat rises with the square of current. A cable rated for 40A on a 50 ft run will be noticeably warmer than one rated for 50A at the same load. Chained extensions, undersized gauge, and loose connectors are the three documented failure modes behind EV-receptacle overheating incidents tracked by NHTSA. See the <a href="https://www.nhtsa.gov/recalls">NHTSA recall database</a> for historical EV charging recalls (e.g., Porsche/Audi 23V-841/842 on cord thermal sensors).</p>
+<p>Most EVSE manufacturers&rsquo; owner manuals either explicitly forbid extensions or require that any extension match the EVSE&rsquo;s rated amperage and be listed for continuous EV charging duty. Check your charger&rsquo;s manual before extending; a warranty claim denied because of an unapproved extension is not a theoretical risk.</p>
+
+<h2 id="costs">Cost comparison at real distances</h2>
+<p>Numbers below are rough ranges, not quotes. Actual electrician cost varies with region, panel location, whether a subpanel is needed, and permit fees.</p>
+<table style="table-layout:fixed; width:100%; border-collapse:collapse;">
+<colgroup><col style="width:22%;"><col style="width:26%;"><col style="width:26%;"><col></colgroup>
+<thead><tr>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">Distance band</th>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">Extension cable total</th>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">New circuit install total</th>
+<th style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; text-align:left; vertical-align:top; padding:8px 10px;">Usual recommendation</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">10&ndash;25 ft</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$150&ndash;$250 (21 ft J1772 extension)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$1,500&ndash;$2,500 (short run, same room as panel)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Extension</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">25&ndash;50 ft</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$250&ndash;$400 (40&ndash;50 ft, correct gauge)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$2,000&ndash;$3,500 (through-wall or short outdoor run)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Either; extension wins on cost, install wins on reliability at 40A+</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">50&ndash;100 ft</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Not supported &mdash; no extension sold today is listed for this run</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$2,500&ndash;$5,000 (longer run, likely subpanel or trench)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">New circuit</td>
+</tr>
+<tr>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">100+ ft</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">Not supported</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">~$4,000&ndash;$8,000+ (often a service-upgrade conversation)</td>
+<td style="word-wrap:break-word; overflow-wrap:break-word; white-space:normal; hyphens:auto; vertical-align:top; padding:8px 10px;">New circuit, with load calculation</td>
+</tr>
+</tbody>
+</table>
+<p><em>Install cost ranges above are illustrative of homeowner-reported quotes shared in public forums and <a href="https://afdc.energy.gov/fuels/electricity_charging_home.html">U.S. Department of Energy Alternative Fuels Data Center</a> guidance. A licensed electrician&rsquo;s site visit will give you the real number for your panel, route, and jurisdiction.</em></p>
+
+<h2 id="extension-pick">When the extension cable is the right call</h2>
+<p>An extension cable is the right fit when all of these are true for your setup:</p>
+<ul>
+<li>Routed distance between your outlet and your car is <strong>50 ft or less</strong>.</li>
+<li>Your EVSE&rsquo;s manual does not prohibit extensions.</li>
+<li>The extension&rsquo;s wire gauge matches or exceeds your EVSE&rsquo;s continuous current (10 AWG for up to 32A, 8 AWG for up to 48A).</li>
+<li>Both the extension and your EVSE have J1772 connectors (or NACS, if you&rsquo;re on Tesla) &mdash; not a mix-and-match from a different ecosystem.</li>
+<li>You can run the cable along a path that stays dry, doesn&rsquo;t cross a doorway or vehicle path, and doesn&rsquo;t pass through a wall.</li>
+</ul>
+<p style="font-size:13px; color:#9ca3af; margin:12px 0;"><em>WenStorm sells the J1772 extension cable referenced below. We are the manufacturer; this is a product recommendation, not an independent review.</em></p>
+
+<!-- ws-buy-card: j1772-ev-extension-cable-level-2 -->
+
+<h2 id="circuit-pick">When a new 240V circuit is the right call</h2>
+<p>A new dedicated 240V circuit is the right answer when any of these apply:</p>
+<ul>
+<li>Routed distance is <strong>more than 50 ft</strong>.</li>
+<li>Your EVSE is <strong>48A hardwired</strong> (Tesla Wall Connector, Ford Charge Station Pro, etc.) &mdash; most listed EV extensions are rated to 32A or 40A, not 48A.</li>
+<li>Your EVSE&rsquo;s manual explicitly prohibits extensions.</li>
+<li>You&rsquo;re on an older panel with aluminum branch wiring, legacy 10-30 outlets, or no spare breaker capacity &mdash; the electrician visit will catch issues an extension cannot fix.</li>
+<li>You want permit-and-inspected work for resale value or insurance peace of mind.</li>
+</ul>
+<p>For most two- and three-car households on a 200A service with modern panel, running a new 40A or 50A branch to the garage is a straightforward job &mdash; a few hundred feet of 6 AWG or 8 AWG copper, a double-pole breaker, and a NEMA 14-50 or hardwired-whip termination. Where cost escalates: longer trenched runs for detached garages, panels that require a sub-panel upgrade, and jurisdictions with higher permit fees.</p>
+
+<h2 id="unsuitable">When this guide is NOT what you need</h2>
+<ul>
+<li><strong>You&rsquo;re a renter.</strong> Neither branch works if your landlord blocks installation. Explore state &ldquo;right to charge&rdquo; laws; see the <a href="/blogs/guides/apartment-charging">apartment &amp; condo charging guide</a>.</li>
+<li><strong>You need DC fast charging at home.</strong> Extensions and residential circuits are AC Level 2 only. DC fast charging is not a residential option.</li>
+<li><strong>Your charging hardware is damaged or already overheating.</strong> Stop and get the receptacle inspected. See <a href="/blogs/guides/ev-charging-outlet-wear-warning-signs">EV charging outlet wear and warning signs</a>.</li>
+<li><strong>You&rsquo;re weighing whether to install Level 2 at all.</strong> That&rsquo;s a different decision; see <a href="/blogs/guides/level-2-charging-vs-service-upgrade">Do You Need a Service Upgrade for Level 2 EV Charging?</a>.</li>
+<li><strong>You already use a Tesla Wall Connector.</strong> Tesla&rsquo;s owner documentation advises against cord extensions on Wall Connector installations; follow the manufacturer&rsquo;s guidance. For hardwired units, the fix is always to move the Wall Connector, not to extend it.</li>
+</ul>
+
+<h2 id="related">Related Reading</h2>
+<ul>
+<li><a href="/blogs/guides/ev-extension-cable-buyers-guide">EV Extension Cable Buyer&rsquo;s Guide</a> &mdash; general J1772 vs NACS, length options, and what not to do.</li>
+<li><a href="/blogs/guides/can-you-use-extension-cord-ev-charger">Can You Use an Extension Cord With an EV Charger?</a> &mdash; safety and legality background.</li>
+<li><a href="/blogs/guides/level-2-charging-vs-service-upgrade">Do You Need a Service Upgrade for Level 2 EV Charging?</a> &mdash; the broader install decision.</li>
+<li><a href="/blogs/guides/25-ft-ev-charger-cable-enough">Is a 25 ft EV Charger Cable Enough?</a> &mdash; sizing your charger&rsquo;s native cable before adding an extension.</li>
+</ul>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>Can I chain two extension cables together?</h3>
+<p>No. Chained EV extensions multiply voltage drop, increase connection points where resistance (and heat) can build, and void most EVSE manufacturer warranties. If you need more than 50 ft, run a new circuit instead.</p>
+
+<h3>Will an extension slow my charge speed?</h3>
+<p>It can, if the cable&rsquo;s gauge is undersized or the run is long enough to cause meaningful voltage drop. A 10 AWG cable under 25 ft at 32A will see almost no change. A 10 AWG cable at 40 ft pushing 40A may cause your car or EVSE to down-throttle. Match the gauge to the continuous current and keep the run under 50 ft.</p>
+
+<h3>Is an EV extension cable legal under NEC?</h3>
+<p>The National Electrical Code does not permit general-purpose extension cords for permanent EV charging use (NEC 400.8 restricts flexible-cord uses). Products listed and labeled specifically for EV charging duty, with the correct J1772 or NACS connectors, operate under different provisions. Check your product&rsquo;s UL / ETL listing and your local Authority Having Jurisdiction for the adopted NEC edition.</p>
+
+<h3>What about running a long cable from an existing dryer outlet?</h3>
+<p>Dryer outlets (NEMA 10-30 or 14-30) are 30A circuits. A 30A circuit does not have the headroom to support most EV extensions comfortably, and legacy 10-30 receptacles lack a separate equipment ground. See <a href="/blogs/guides/charge-ev-from-dryer-outlet">EV charging from a dryer outlet</a> for the correct approach; distance from the dryer outlet to your car should still be kept short.</p>
+
+<h3>Should I install a longer-cable EVSE instead of extending a shorter one?</h3>
+<p>If you&rsquo;re buying a new EVSE from scratch, choosing a model with a 25 ft native cable (versus 18 ft) is usually cheaper and more reliable than buying a shorter EVSE plus an extension. Extensions are the better answer when you already own a working EVSE and don&rsquo;t want to replace it.</p>
+
+<h2 id="sources">Sources</h2>
+<ol>
+<li><a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70">NFPA 70 (National Electrical Code)</a> &mdash; Articles 210 (branch circuits), 215 (feeders and voltage-drop guidance), 400 (flexible cord restrictions), 625 (electric-vehicle supply equipment). Consult your local Authority Having Jurisdiction for the adopted edition.</li>
+<li><a href="https://afdc.energy.gov/fuels/electricity_charging_home.html">U.S. Department of Energy Alternative Fuels Data Center &mdash; Home charging</a> &mdash; authoritative overview of Level 1, Level 2, and typical installation cost ranges.</li>
+<li><a href="https://www.nhtsa.gov/recalls">NHTSA &mdash; Recalls VIN lookup</a> &mdash; authoritative for historical EV charging recalls affecting cords, adapters, and receptacle thermal protection.</li>
+<li>Your EVSE&rsquo;s owner manual &mdash; authoritative for whether extensions are permitted on your specific charger, and what wire gauge is acceptable.</li>
+<li>A licensed electrician in your jurisdiction &mdash; authoritative for site-specific load calculations, permit fees, and installed cost estimates.</li>
+</ol>

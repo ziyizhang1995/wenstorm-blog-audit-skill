@@ -1,0 +1,252 @@
+<style>
+  .ws-buybox { max-width:732px !important; margin:24px auto !important; background:#ffffff !important; border:1px solid #e6e8ec !important; border-radius:16px !important; box-shadow:0 1px 3px rgba(15,23,42,.04),0 10px 24px -10px rgba(15,23,42,.10) !important; overflow:hidden !important; color:#0d1117 !important; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important; font-size:15px !important; line-height:1.5 !important; display:grid !important; grid-template-columns:38% 62% !important; column-span:all !important; -webkit-column-span:all !important; column-count:1 !important; }
+  .ws-buybox *, .ws-buybox *::before, .ws-buybox *::after { box-sizing:border-box !important; column-count:1 !important; }
+  .ws-buybox-left-col { display:flex !important; flex-direction:column !important; background:#ffffff !important; column-count:1 !important; }
+  .ws-buybox-image-panel { position:relative !important; background:#F7F9FB !important; padding:24px 20px !important; display:flex !important; align-items:center !important; justify-content:center !important; flex:1 1 auto !important; min-height:0 !important; }
+  .ws-buybox-badge { position:absolute !important; top:12px !important; left:12px !important; background:#E7F1FA !important; color:#0B7DBB !important; font-size:8px !important; font-weight:700 !important; letter-spacing:0.1em !important; padding:4px 8px !important; border-radius:999px !important; text-transform:uppercase !important; z-index:2 !important; box-shadow:0 1px 2px rgba(15,23,42,.06) !important; }
+  .ws-buybox-image { width:100% !important; max-width:100% !important; height:auto !important; max-height:220px !important; display:block !important; object-fit:contain !important; object-position:center !important; }
+  .ws-buybox-right-col { padding:20px 22px 14px 22px !important; display:flex !important; flex-direction:column !important; gap:10px !important; background:#ffffff !important; }
+  .ws-buybox-eyebrow { font-size:10px !important; font-weight:700 !important; letter-spacing:0.12em !important; color:#0B7DBB !important; text-transform:uppercase !important; margin:0 !important; }
+  .ws-buybox-title { font-size:20px !important; font-weight:800 !important; line-height:1.2 !important; color:#0d1117 !important; margin:0 !important; letter-spacing:-0.01em !important; font-family:inherit !important; }
+  .ws-buybox-subhead { font-size:13px !important; font-weight:600 !important; color:#0d1117 !important; line-height:1.4 !important; margin:0 !important; }
+  .ws-buybox-specs { display:flex !important; gap:6px !important; flex-wrap:wrap !important; margin:2px 0 !important; }
+  .ws-buybox-chip { display:inline-flex !important; align-items:center !important; gap:5px !important; background:#EEF6FC !important; color:#0d1117 !important; font-size:12px !important; font-weight:700 !important; padding:6px 11px !important; border-radius:999px !important; white-space:nowrap !important; }
+  .ws-buybox-chip svg { width:12px !important; height:12px !important; flex-shrink:0 !important; color:#0B7DBB !important; }
+  .ws-buybox-benefits { display:flex !important; flex-direction:column !important; gap:6px !important; margin:2px 0 !important; }
+  .ws-buybox-benefit { display:flex !important; align-items:center !important; gap:8px !important; font-size:13px !important; color:#0d1117 !important; line-height:1.4 !important; }
+  .ws-buybox-benefit svg { width:16px !important; height:16px !important; flex-shrink:0 !important; }
+  .ws-buybox-purchase { display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:18px !important; padding-top:12px !important; background:#ffffff !important; border-top:1px solid #e6e8ec !important; margin-top:2px !important; flex-wrap:wrap !important; }
+  .ws-buybox-price { display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:2px !important; }
+  .ws-buybox-price-label { font-size:10px !important; font-weight:700 !important; letter-spacing:0.14em !important; color:#6b7280 !important; text-transform:uppercase !important; margin:0 !important; }
+  .ws-buybox-price-value { font-size:24px !important; font-weight:800 !important; color:#0d1117 !important; line-height:1 !important; font-variant-numeric:tabular-nums !important; margin:0 !important; letter-spacing:-0.02em !important; }
+  .ws-buybox-cta { display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; background:#0B7DBB !important; color:#ffffff !important; font-size:13px !important; font-weight:700 !important; padding:11px 20px !important; border-radius:10px !important; text-decoration:none !important; min-height:44px !important; white-space:nowrap !important; transition:background 0.15s ease !important; border:none !important; }
+  .ws-buybox-cta:hover, .ws-buybox-cta:focus { background:#0967A0 !important; color:#ffffff !important; text-decoration:none !important; }
+  .ws-buybox-cta svg { width:14px !important; height:14px !important; color:#ffffff !important; }
+  .ws-buybox-trust { font-size:11px !important; color:#9ca3af !important; line-height:1.4 !important; margin:4px 0 0 0 !important; text-align:right !important; font-weight:500 !important; letter-spacing:0.02em !important; }
+  @media (max-width:600px) {
+    .ws-buybox { grid-template-columns:1fr !important; }
+    .ws-buybox-image-panel { padding:20px !important; }
+    .ws-buybox-image { max-height:200px !important; }
+    .ws-buybox-right-col { padding:18px 20px 14px 20px !important; }
+    .ws-buybox-title { font-size:18px !important; }
+    .ws-buybox-purchase { justify-content:space-between !important; }
+  }
+</style>
+
+<h2>TL;DR</h2>
+<p><strong>If your charger is a Tesla Mobile Connector or Tesla Wall Connector, a longer-cable charger is the honest answer, <a href="https://www.tesla.com/support/charging" rel="noopener">Tesla's charging documentation prohibits extensions</a> on both units.</strong> If you own a WenStorm 32A portable (or another unit that permits extensions), an extension matches the amperage of your existing EVSE and costs $130–$340 depending on length. Measure the parking gap, add 2–3 feet for a managed cable path, and pick the shorter route. Over 50 feet of real gap, neither product solves it — move the circuit.</p>
+
+<h2 id="situations">Which situation describes you?</h2>
+<p>Five common setups, each with a cleaner answer than "whichever is cheaper."</p>
+<table style="table-layout:fixed; width:100%; border-collapse:collapse;">
+<colgroup>
+<col style="width:42%">
+<col style="width:28%">
+<col style="width:30%">
+</colgroup>
+<thead>
+<tr>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Your current charger</th>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Gap to inlet</th>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Cleaner answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Tesla Mobile Connector or Tesla Wall Connector</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Any</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Replace with a longer-cable charger, Tesla's own docs disallow extensions</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">WenStorm Level 2 Portable (32A, J1772 or NACS, 25 ft cable)</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">+10 to +30 ft</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Add a matched-amperage extension</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Grizzl-E, ChargePoint Home Flex, or similar third-party EVSE</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Any</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Read the current manual first — some non-Tesla manufacturers also publish extension restrictions</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Any Level 2 unit</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Under 5 ft</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Re-route the existing cable or shift the parking position; neither product earns the spend</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Any Level 2 unit</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Over 50 ft</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Hire an electrician, move the branch circuit or add a second outlet near the parking spot</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="identify">How to measure the real gap</h2>
+<p>Before choosing a product, measure the route — not the straight line.</p>
+<ol>
+<li>Park where the car will actually sit for charging. Note where the inlet is (driver-side rear on Tesla and Rivian, driver-side front on Ford F-150 Lightning and most GM EVs, passenger-side rear on Hyundai IONIQ 5 and Kia EV6).</li>
+<li>Run a tape measure from your EVSE's cable exit point to the inlet, following the path the cable will take, around posts, along the ceiling, over the garage door track if applicable.</li>
+<li>Add 2 to 3 feet of slack so the cable isn't under tension and so it can rest in a managed hook or holster without pulling at the connector.</li>
+<li>Subtract your current cable's length. The remainder is the gap an extension or longer-cable charger needs to cover.</li>
+</ol>
+<p>A 25-foot straight-line measurement often becomes a 28-to-30-foot routed length once ceilings, corners, and strain relief enter the picture. Buying the exact minimum almost always ends with a taut cable and a frustrated homeowner on month two.</p>
+
+<h2>Option A vs. Option B: three-column comparison</h2>
+<p>Here is the same decision broken down by factor, assuming your existing charger is a WenStorm 32A portable or an EVSE with a documented permission to use extensions.</p>
+<table style="table-layout:fixed; width:100%; border-collapse:collapse;">
+<colgroup>
+<col style="width:28%">
+<col style="width:30%">
+<col style="width:30%">
+<col style="width:12%">
+</colgroup>
+<thead>
+<tr>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Factor</th>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Option A: Extension cable</th>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Option B: Longer-cable charger</th>
+<th style="padding:10px; border:1px solid #e5e7eb; background:#f8fafc; text-align:left; vertical-align:top; word-wrap:break-word;">Winner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Cost for +25 ft of reach</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">$209.99 (WenStorm 50A/25 ft J1772 extension), keep existing EVSE</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">$219.99 for WenStorm 32A portable (25 ft cable); replacing to a 40 ft+ unit adds $100–$300</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">A</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Tesla Mobile Connector compatible</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">No — Tesla's charging documentation prohibits extensions</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Yes, buy a longer-cable EVSE instead of extending the Tesla unit</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">B</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Keeps your current smart features</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Yes — your EVSE's app, scheduling, and load management stay</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Only if the replacement unit matches your current feature set</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">A</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Portability (RV, friends' houses, travel)</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Travels with you, pairs with any compatible EVSE</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">A long-cable portable is easier to pack than a hardwired station</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Tie</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Installation effort</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">None, plug the extension between EVSE and inlet</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">None if it's a plug-in portable; electrician visit if hardwired</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">A</td>
+</tr>
+<tr>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Risk if you misjudge the gap</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">Add another length later if the first was too short</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">You already bought a 40 ft unit — length is fixed</td>
+<td style="padding:10px; border:1px solid #e5e7eb; vertical-align:top; word-wrap:break-word;">A</td>
+</tr>
+</tbody>
+</table>
+
+<h2>A worked example: the 25-foot gap</h2>
+<p>Say your wall-mounted EVSE is in the back corner of a two-car garage and the inlet on your car sits 25 feet away once you route the cable along the ceiling and down a wall hook. Your charger's own cable is 20 feet. The real gap is 5 feet past the end of your cable, but you still need slack, so plan for a 10-to-15-foot usable extension or a replacement unit with at least a 30-foot cable.</p>
+<p>Option A: Keep your current 32A charger. Add a <a href="/blogs/guides/j1772-extension-cable-fit-guide">WenStorm J1772 50A/25ft extension</a> at $209.99. You now have 45 feet of total reach, your charger's app and scheduling stay the same, and the extension travels with you to campsites, Airbnbs, and friends' driveways. The 50A-rated extension carries your 32A charger's current without issue — rating is a maximum, not a required load.</p>
+<p>Option B: Replace your charger. The WenStorm Level 2 Portable ships with a 25-foot cable at $219.99, which solves the gap exactly without an extension. If you need more than 25 feet in one piece, the market steps up to 40-foot or 50-foot portables from other brands at $320 and higher. You keep one connector in the chain, which is marginally cleaner mechanically, but you pay $100–$300 more and lose your existing EVSE's app features unless the replacement matches them.</p>
+<p>In this scenario, both products land within $20 of each other for the 25-foot case, so the real tiebreakers are: do you want to keep your current charger's features, and do you need the extension for travel use anyway? If yes to either, Option A wins. If you dislike daisy-chained connectors or your current charger is already failing, Option B wins.</p>
+
+<h2>When your current charger forbids extensions</h2>
+<p>The decision collapses to Option B whenever the manufacturer explicitly disallows extensions. Tesla is the clearest example: <a href="https://www.tesla.com/support/charging" rel="noopener">Tesla's charging support page</a> states extension cords are not recommended for either the Mobile Connector or the Wall Connector. Pairing an extension with a Tesla unit means operating the equipment outside its documented use.</p>
+<p>Some non-Tesla manufacturers also publish extension restrictions in their product manuals. Grizzl-E and ChargePoint Home Flex owners should read the current version of their manual before buying any extension, policy language changes between hardware revisions, and the correct answer is whatever your specific unit's documentation says today.</p>
+<p>When extensions are off the table, a longer-cable charger is not a workaround — it is the correct product category. The <a href="/products/level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=extension-cable-vs-longer-cable-charger&amp;utm_content=exp-pending">WenStorm Level 2 Portable</a> is one option in that category. It ships with a 25-foot cable, delivers 32A over a NEMA 14-50, and comes in a J1772 or NACS variant selected at checkout.</p>
+
+<h2>Which WenStorm product to buy</h2>
+<p>If your existing charger prohibits extensions, or if replacing an aging unit is already overdue, the direct-replacement path is a 25-foot portable. If your charger permits extensions and the problem is purely reach, the add-an-extension path is covered in the sibling guides linked under "Related reading."</p>
+<p style="font-size:13px; color:#9ca3af; margin:12px 0;"><em>WenStorm sells the product featured below. WenStorm is not affiliated with any vehicle manufacturer.</em></p>
+
+<div class="ws-buybox">
+<div class="ws-buybox-left-col">
+<div class="ws-buybox-image-panel">
+<span class="ws-buybox-badge">Option B pick</span>
+<img class="ws-buybox-image" src="https://cdn.shopify.com/s/files/1/0981/9842/1793/files/WenStorm_J1772_EV_charging_extension_cable.jpg?v=1791274460" alt="WenStorm Level 2 Portable EV Charger 32A with 25-foot cable" loading="lazy" width="640" height="480" style="aspect-ratio: 4 / 3;">
+</div>
+</div>
+<div class="ws-buybox-right-col">
+<div class="ws-buybox-eyebrow">Longer-cable charger</div>
+<div class="ws-buybox-title">WenStorm Level 2 Portable EV Charger, 32A, 25 ft</div>
+<div class="ws-buybox-subhead">Direct replacement when your current charger forbids extensions or when a single cable run is cleaner than a daisy chain.</div>
+<div class="ws-buybox-specs">
+<span class="ws-buybox-chip">32A max output</span>
+<span class="ws-buybox-chip">25 ft cable</span>
+<span class="ws-buybox-chip">NEMA 14-50 plug</span>
+<span class="ws-buybox-chip">J1772 or NACS</span>
+</div>
+<div class="ws-buybox-benefits">
+<div class="ws-buybox-benefit">
+<svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B7DBB"></circle><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Pick connector at checkout</div>
+<div class="ws-buybox-benefit">
+<svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B7DBB"></circle><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Travels for RV and roadtrip use</div>
+<div class="ws-buybox-benefit">
+<svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B7DBB"></circle><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>No electrician required for a 14-50</div>
+<div class="ws-buybox-benefit">
+<svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B7DBB"></circle><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>2-year warranty</div>
+</div>
+<div class="ws-buybox-purchase">
+<div class="ws-buybox-price">
+<div class="ws-buybox-price-label">Price</div>
+<div class="ws-buybox-price-value">$219.99</div>
+</div>
+<a class="ws-buybox-cta" href="/products/level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=extension-cable-vs-longer-cable-charger&amp;utm_content=exp-pending">View product<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="ws-buybox-trust">Ships from US stock. Backed by WenStorm's 2-year warranty.</div>
+</div>
+</div>
+
+<h2 id="unsuitable">When neither Option A nor Option B is the right fix</h2>
+<p>A few setups look like reach problems but aren't — and spending on cable in these cases trades a small frustration for a larger one.</p>
+<ul>
+<li>Your current charger already reaches the inlet with 2–3 ft of slack and you were planning to buy for peace of mind. Save the money.</li>
+<li>Your gap is under 5 feet. Shift the parking position by a foot or re-route the existing cable through a hook, neither product earns the spend.</li>
+<li>Your gap is over 50 feet. Flexible EV cable at that length starts to feel heavy and wrestles with the connector; the better answer is a licensed electrician adding a branch circuit near the parking spot.</li>
+<li>You own a Tesla Mobile Connector or Wall Connector and were considering an extension. Tesla's docs disallow it — this article's Option B exists specifically for your case.</li>
+<li>You own a DC fast-charging station or need to extend a DCFC cable. AC L2 extensions aren't interchangeable with DC fast-charging cables, which use different internal construction.</li>
+<li>Your charger's manual explicitly forbids extensions and you'd rather keep it. Keep the charger, move the parking spot or re-route the cable instead.</li>
+<li>You haven't measured yet and are picking a length from memory. Measure first, straight-line estimates miss ceilings, corners, and strain relief by 15–30%.</li>
+<li>Your charger is older than its warranty and already showing signs of connector wear. Replace the charger regardless; adding an extension to a failing EVSE just adds a second thing to troubleshoot.</li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li>
+<a href="/blogs/guides/ev-extension-cable-buyers-guide">EV extension cable buyer's guide</a> — the umbrella article on when extensions are and aren't appropriate.</li>
+<li>
+<a href="/blogs/guides/j1772-extension-cable-fit-guide">J1772 extension cable fit guide</a>, if you've decided on Option A and your charger has a J1772 handle.</li>
+<li>
+<a href="/blogs/guides/nacs-extension-cord-buying-guide">NACS extension cord buying guide</a> — if you've decided on Option A and your charger has a NACS handle.</li>
+<li>
+<a href="/blogs/guides/nacs-vs-j1772-multi-ev-household">NACS vs. J1772 for multi-EV households</a>, if you're not sure which connector family you're buying into long-term.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I just use a regular 240V extension cord from the hardware store?</h3>
+<p>No. EV charging cables carry a pilot signal between the EVSE and the vehicle in addition to the AC conductors, and generic 240V extensions don't carry that signal. The cable also has to be rated for continuous outdoor duty, the specific EV connector handle has to be present on each end, and the handle contacts have to meet the connector standard. A WenStorm J1772 or NACS extension is purpose-built for this; a generic cord is not.</p>
+
+<h3>Will a 50A-rated extension damage my 32A charger?</h3>
+<p>No. Rating is a maximum, not a required load. A 50A-rated extension can carry 32A, 24A, or 16A exactly as the EVSE commands via the pilot signal. The cable doesn't force any particular current through the car; the EVSE and the car negotiate the charging rate, and the cable just has to be rated for at least that current.</p>
+
+<h3>How do I know if my non-Tesla charger allows extensions?</h3>
+<p>Read the current version of your charger's product manual, not a forum post from three years ago. Manufacturer policy can change between hardware revisions. Grizzl-E, ChargePoint Home Flex, and others have published positions in their documentation — your specific unit's manual is the source of truth.</p>
+
+<h3>Does a longer-cable charger charge faster than my current one plus an extension?</h3>
+<p>No. Charging speed is set by the lower of (a) your car's onboard charger limit, (b) the EVSE's maximum output, and (c) the branch circuit's safe current. Adding length, whether as an extension or inside the EVSE's own cable — does not change any of these. A 32A EVSE with a 25-foot extension charges at the same rate as a 32A EVSE with a 50-foot built-in cable, assuming both are plugged into the same NEMA 14-50 circuit.</p>
+
+<h2>Where to verify these claims</h2>
+<p>Primary citations are linked inline above; the list below is a bookmark reference.</p>
+<ul>
+<li>
+<a href="https://www.tesla.com/support/charging" rel="noopener">Tesla charging support documentation</a>, statement that extension cords are not recommended for Mobile Connector or Wall Connector.</li>
+<li>
+<a href="https://afdc.energy.gov/fuels/electricity-charging-home" rel="noopener">U.S. DOE Alternative Fuels Data Center — Home Charging</a>, AC Level 2 charging basics, NEMA 14-50 context.</li>
+<li>
+<a href="https://www.nfpa.org/codes-and-standards/all-codes-and-standards/list-of-codes-and-standards/detail?code=70" rel="noopener">NFPA 70 (National Electrical Code)</a> — Article 625 covers EV supply equipment; your installed branch circuit is governed here.</li>
+<li>UL 2263, standard for EV cable stock; the WenStorm J1772 extension's cable stock is UL 2263 certified under file UL-US-2407470-0 (models EVE and EVJE).</li>
+<li>SAE J1772 and SAE J3400 — connector specifications for the J1772 and NACS plugs respectively; J3400 was standardized December 2023.</li>
+</ul>

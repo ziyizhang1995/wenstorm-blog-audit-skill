@@ -1,0 +1,19 @@
+# One handle per line. Used by evaluator for confound detection (sibling-article co-edit check).
+# Format: handle<TAB>push_timestamp_utc<TAB>experiment_id
+best-portable-ev-charger-2026-us	2026-10-21T16:18:41Z	EXP-001
+nema-14-50-ev-charger-guide	2026-10-21T17:24:17Z	EXP-002
+portable-vs-wall-mounted-ev-charger	2026-10-21T16:10:02Z	NON-EXPERIMENT-DISCLOSURE-REMOVAL
+charge-ev-at-home-without-installation	2026-10-22T03:15:03Z	EXP-003
+j1772-or-nacs-portable-charger-choice	2026-10-22T03:15:06Z	EXP-004
+chevy-bolt-home-charging-guide	2026-10-22T08:02:21Z	EXP-005
+how-much-cost-charge-electric-car	2026-10-27T09:16:30Z	EXP-006
+how-long-does-it-take-to-charge-an-ev	2026-10-27T09:18:39Z	EXP-007
+ev-extension-cable-buyers-guide	2026-10-28T15:46:08Z	EXP-008
+tesla-gen-2-mobile-connector-adapter-decision-matrix-2026	2026-10-29T03:00:18Z	EXP-009
+chevy-bolt-home-charging-guide	2026-10-29T08:11:03Z	EXP-005-REVISION
+tesla-model-y-home-charging-guide	2026-10-29T15:56:48Z	EXP-010
+tesla-model-3-home-charging-guide	2026-10-30T04:09:00Z	EXP-011
+j1772-extension-cable-fit-guide
+nacs-extension-cord-buying-guide
+ev-extension-cable-vs-new-circuit
+ioniq-5-portable-charger-fit-check

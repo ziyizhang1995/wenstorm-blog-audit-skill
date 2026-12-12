@@ -1,0 +1,105 @@
+# WenStorm product specification references — single source of truth for
+# audit scripts, content generation, and cross-asset consistency checks.
+#
+# Scope: approved marketing specs + standard customer-facing wording for each
+# SKU in the live catalog. Adding a product here means the audit script will
+# cross-check any blog article, PDP, buy-box, landing page, or theme component
+# that mentions that product against these values.
+#
+# Keyed by Shopify product handle.
+#
+# Each entry has:
+#   display_name       — brand marketing name for the SKU
+#   spec               — the approved technical spec (voltage, current, kW, etc.)
+#   approved_claims    — list of approved customer-facing wordings; use VERBATIM
+#   range_estimate     — mi/hr range the audit script treats as canonical. Any
+#                        generic claim that drifts from this range near a mention
+#                        of this SKU is FLAGGED (see allow_exceptions below).
+#   allow_exceptions   — rules under which the audit does NOT flag a drift:
+#                        * vehicle_specific_calculation: the article shows the
+#                          vehicle's manufacturer-published rate (e.g. "per Tesla
+#                          Model 3 owner's manual, 22 mi/hr at 32A")
+#                        * labelled_calculation: the article shows inputs +
+#                          assumptions + formula and labels the number as a
+#                          calculation
+#                        * different_product_class: the claim is attributed to
+#                          a different SKU class (40A charger, 48A hardwired,
+#                          etc.)
+#   notes              — gotchas, deprecated phrasings, change history
+#
+# When this file changes, update:
+#   .claude/skills/purchase-intent-blog-audit/audit-script.py (if the check logic changes)
+#   .claude/skills/_shared/verified_facts.yaml (if a fact-level entry changes)
+#   project memory (feedback / project notes if they reference old values)
+
+products:
+
+  level-2-portable-ev-charger-32a-nema-14-50-j1772-nacs:
+    display_name: "WenStorm US 32A Level 2 Portable EV Charger (J1772 and NACS)"
+    spec:
+      voltage: "240V"
+      max_current: "32A"
+      max_power: "7.7 kW"
+      plug: "NEMA 14-50 (fixed; not user-swappable; not hardwireable)"
+      cable_length: "25 ft"
+      connector: "J1772 or NACS, selectable at order"
+      warranty: "2 years (24 months)"
+    approved_claims:
+      - "Fixed 32A / 7.7 kW output at 240V on a dedicated NEMA 14-50 outlet (50A branch circuit required)."
+      - "Adds approximately 25–35 miles of range per charging hour for efficient EVs, depending on vehicle efficiency and charging conditions."
+    range_estimate:
+      low_mph: 25
+      high_mph: 35
+      qualifier: "for efficient EVs"
+      canonical_wording: "Adds approximately 25–35 miles of range per charging hour for efficient EVs, depending on vehicle efficiency and charging conditions."
+      treat_as: "estimate"
+      not: "guaranteed result OR measured product specification"
+    allow_exceptions:
+      - vehicle_specific_calculation: "A mi/hr figure attributed to a specific vehicle's manufacturer documentation (e.g. 'per Tesla Model 3 Long Range owner's manual, ~22 mi/hr at 32A') is permitted even if it falls outside 25–35."
+      - labelled_calculation: "A WenStorm calculation that shows inputs (vehicle efficiency in mi/kWh, 32A × 240V = 7.68 kW, assumed charging-loss factor) and labels the output as an estimate is permitted even if outside the range."
+      - different_product_class: "A mi/hr figure explicitly attributed to a DIFFERENT charger class (40A portable, 48A hardwired Wall Connector, 80A commercial) is NOT a 32A-charger claim and is not flagged against this spec."
+    audit_flag_rule: |
+      FLAG when all of these hold:
+        1. The article contains a mi/hr claim (e.g. "20–30 mi/hr", "up to 28 mi/hr")
+        2. The claim appears within 400 chars of a mention of this product (handle, SKU, "32A portable", "Level 2 portable", or the ws-buy-card marker for this handle)
+        3. The range does NOT overlap 25–35 (strict: both numbers are outside the range) OR the midpoint of the claimed range is >5 mph from the canonical midpoint of 30
+        4. NONE of the allow_exceptions above apply
+    change_history:
+      - date: "2026-12-12"
+        change: "Approved canonical range: 25–35 mi/hr for efficient EVs. Replaces prior PDP phrasing of 20–30 mi/hr."
+        source: "Owner directive 2026-12-12"
+
+  # Add other SKUs here as they are reviewed / approved.
+  # Pattern: lift the spec from verified_facts.yaml + add approved_claims + range_estimate.
+  # Products with no mi/hr claim (adapters, extensions, holders) don't need a range_estimate.
+
+  level-1-portable-ev-charger-16a-nema-5-15-j1772-nacs:
+    display_name: "WenStorm Level 1 Portable EV Charger"
+    spec:
+      voltage: "120V"
+      max_current: "16A (on a dedicated 20A NEMA 5-15 circuit); 12A (on a standard 15A circuit)"
+      max_power: "1.9 kW (at 16A) / 1.4 kW (at 12A)"
+      plug: "NEMA 5-15"
+      cable_length: "25 ft"
+      connector: "J1772 or NACS, selectable at order"
+      warranty: "2 years"
+    approved_claims:
+      - "Rated up to 16A on a dedicated 20A circuit; use the 12A setting on a standard 15A outlet. Confirm your circuit rating before selecting a current level."
+    range_estimate:
+      low_mph: 3
+      high_mph: 5
+      qualifier: "on a 120V circuit; actual range added varies with vehicle"
+      canonical_wording: "Adds approximately 3–5 miles of range per charging hour on a 120V circuit."
+      treat_as: "estimate"
+      not: "guaranteed result"
+    allow_exceptions:
+      - vehicle_specific_calculation: "Manufacturer-documented Level 1 charge rates for a specific vehicle are permitted."
+      - labelled_calculation: "WenStorm calculations with shown inputs are permitted."
+      - different_product_class: "Level 2 charging claims are a different class and are not flagged against Level 1 spec."
+    audit_flag_rule: |
+      FLAG when a mi/hr claim within 400 chars of this product mention falls outside 2–6 mph
+      without a vehicle-specific or calculation-labelled justification.
+    change_history:
+      - date: "2026-12-12"
+        change: "Added to centralized spec reference; mirrors verified_facts wenstorm-l1-charger fields."
+        source: "Audit skill v2.1 — product_spec_references.yaml created"
