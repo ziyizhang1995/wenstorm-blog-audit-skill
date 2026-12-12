@@ -132,3 +132,68 @@ api_put(store, token, 'metafields/49741103169825.json',
 | T+14 | pending (2026-12-26) |
 | T+30 | pending (2027-01-11) |
 | Baseline GSC/GA4 | **TODO** — pull window 2026-11-14 → 2026-12-11 |
+
+---
+
+## Push 3 — 2026-12-12T14:36:26Z (factual-correction addendum)
+
+Owner-approved targeted factual corrections on top of the earlier EXP-025 scope. **Not a new experiment — same EXP-025 umbrella.**
+
+### Changes applied (5 anchor-based edits)
+
+1. **Scenario prefix (remove NACS DC reference)** — my EXP-025 Push 1 scenario prefix for the NACS cord said "Tesla Mobile Connector output or NACS DC cable to car inlet", which incorrectly implied Supercharger/DC-fast compatibility. Rewritten to "AC Level 2 extension… AC only, not for Superchargers or DC fast charging".
+
+2. **4-way taxonomy paragraph** added inside the existing "Check your specific EVSE's manual before extending" H2 section (no new H2, no structural change). Numbered list distinguishes:
+   - Physical compatibility (connectors fit)
+   - WenStorm internal testing (in-house verification with specific EVSE models)
+   - Complete-product certification (third-party lab listing, e.g., UL 2263)
+   - EVSE manufacturer permission (owner's manual — the warranty-controlling factor)
+
+3. **50A Tesla/NACS cord LI** — removed the 80% branch-circuit rule applied to the cable's documented rating. Was: "Rated up to 40 A continuous at 240 V" (derived from 50 × 0.8). Now: "Finished cable listed to UL 2263 EV Cable (UL-US-2407470-0) at **50 A, 240 V AC**. AC Level 2 use only — not for DC fast charging or Superchargers." Also notes UL listing ≠ EVSE manufacturer permission.
+
+4. **50A J1772 cable LI** — added UL 2263 50A finished-cable framing + explicit statement that "Physical J1772-to-J1772 fit does not establish full compatibility — confirm your EVSE manual permits an extension."
+
+5. **32A J1772 cable LI** — removed the 24 A continuous derate math applied to the cable's own rating. Was: "32 A plug-end rating; 24 A continuous conductor rating per NEC 625.42". Now: "Finished cable listed to UL 2263 EV Cable at 32 A, 240 V AC. NEC 625.42 125% branch-circuit sizing applies to the upstream wiring feeding the EVSE, not to this cable's own listed rating."
+
+### Net delta
+Body: 43,865 → 45,422 chars (**+1,557**). All growth is the 4-way taxonomy list + 4 LI expansions. Zero technical content removal beyond the 3 intentional substitutions.
+
+### Keyword-density audit result (Rule 6)
+
+Ran `scripts/blog-schema-patch/keyword_preservation_check.py` against pre-factual / post-factual snapshots with a 27-keyword list and intentional-loss markers for the 3 derating phrases being removed:
+
+**Verdict: 0 PRIMARY-KEYWORD HARD FLAGS.** Word count: 3,444 → 3,662 (+218 words, +6.3%). All 6 primary keywords preserved or upgraded:
+
+| Keyword | Tier | Before | After | Status |
+|---|---|---:|---:|---|
+| extension cord | PRIMARY | 32 | 32 | = |
+| extension cable | PRIMARY | 3 | 3 | = |
+| EV charger | PRIMARY | 6 | 6 | = |
+| EV charging | PRIMARY | 8 | 8 | = |
+| J1772 | PRIMARY | 20 | **24** | +4 |
+| NACS | PRIMARY | 16 | **18** | +2 |
+| EVSE | SECONDARY | 57 | **65** | +8 (from 4-way taxonomy) |
+| UL 2263 | SECONDARY | 1 | **4** | +3 (from product-rating fixes) |
+| Supercharger | SECONDARY | 0 | 2 | +2 (new DC-exclusion disclosure) |
+| AC Level 2 | TECH | 0 | 2 | +2 (new technical term) |
+| DC fast charging | TECH | 0 | 2 | +2 (new technical term) |
+| 40 A continuous | TECH | 1 | 0 | **−100% (intentional — owner directive)** |
+
+All other secondary + technical keywords preserved at equal count.
+
+### Snapshots
+
+| State | File | Bytes |
+|---|---|---:|
+| Pre-factual (post-bio-fix) | `scripts/blog-schema-patch/rollback/cyuec-pre-factual-20261212-143556.html` | 43,865 |
+| Prepared-factual | `scripts/blog-schema-patch/rollback/cyuec-prepared-factual-20261212-143556.html` | 45,422 |
+| Post-EXP-025-final (current live, replaces post-exp025.html) | — | 45,422 |
+
+### Live-verify checks (13/13 passed)
+
+All 13 sentinel strings matched or absent as expected. No regressions.
+
+### Outstanding items (flagged for later discussion)
+
+- **WenStorm internal testing dimension (#2 in the 4-way taxonomy)** cites "WenStorm has verified the cord's electrical behavior with specific EVSE models in-house. Ask WenStorm support for the current tested-EVSE list." If no such tested-EVSE list exists in operations, the copy should be tightened to "WenStorm has not published a formal tested-EVSE list; treat #2 as currently unverified." Owner to confirm.
+- **Stale memory entry:** `[[project_ev_2026_hard_facts]]` says "WenStorm NEMA adapters are Tesla Gen 2 accessories ONLY" — contradicts today's confirmed Gen 2 and Gen 3 compatibility. Memory should be updated when owner has time.

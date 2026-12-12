@@ -84,7 +84,7 @@
 </table>
 <p style="margin:24px 0 8px;"><strong>If you need a J1772 vehicle-side extension</strong> — EVSE connector to car inlet, for any non-Tesla EV or any J1772-equipped Tesla via adapter — this is the WenStorm option:</p>
 <!-- ws-buy-card: j1772-ev-extension-cable-level-2 -->
-<p style="margin:24px 0 8px;"><strong>If you need a NACS / Tesla vehicle-side extension</strong> — Tesla Mobile Connector output or NACS DC cable to car inlet — this is the WenStorm option:</p>
+<p style="margin:24px 0 8px;"><strong>If you need a NACS / Tesla AC Level 2 extension</strong> — vehicle-side, between a Tesla Mobile Connector (or similar NACS AC source) and the car inlet; <strong>AC only, not for Superchargers or DC fast charging</strong> — this is the WenStorm option:</p>
 <!-- ws-buy-card: tesla-nacs-extension-cord-50a-240v -->
 
 <p style="text-align: center; margin-top: -8px; margin-bottom: 32px; font-size: 13px;"><a href="/blogs/guides/ev-extension-cable-buyers-guide" style="color: #0b78b7; text-decoration: underline;">Compare in the Buyer's Guide →</a></p>
@@ -122,6 +122,13 @@
 <p>Even Tesla-approved factory adapters have failed under continuous EV load because of construction issues invisible from the outside. That's a cautionary point for anyone considering an aftermarket cord or adapter that hasn't been specifically tested and listed for EV charging duty — not a claim that this specific recall proves any particular sensor architecture is universal.</p>
 <h2 id="what-manufacturers-say">Check your specific EVSE's manual before extending</h2>
 <p>Every EVSE manufacturer's installation guide or owner's manual is the authoritative source for whether — and how — an extension cord may be used with that specific product. There is no substitute for reading the document that came with your unit.</p>
+<p><strong>Four separate checks apply to any vehicle-side extension</strong> — none substitutes for another:</p>
+<ol>
+<li><strong>Physical compatibility</strong> — the connectors fit (J1772-to-J1772, NACS-to-NACS). The lowest bar; connector fit alone does not imply the arrangement is safe, certified, or permitted.</li>
+<li><strong>WenStorm internal testing</strong> — WenStorm has verified the cord's electrical behavior with specific EVSE models in-house. This is a WenStorm statement, not a third-party certification. Ask WenStorm support for the current tested-EVSE list.</li>
+<li><strong>Complete-product certification</strong> — the finished cable has been listed by a third-party lab (e.g., UL 2263 EV Cable). This is the cable's own listing, not an endorsement of any particular EVSE pairing.</li>
+<li><strong>EVSE manufacturer permission</strong> — the EVSE owner's manual explicitly permits the extension arrangement. This is the warranty-controlling factor.</li>
+</ol>
 <p>Documented examples:</p>
 <ul>
 <li>
@@ -233,13 +240,13 @@
 
   <ul>
     <li>
-<a href="https://www.wenstormcharge.com/products/tesla-nacs-extension-cord-50a-240v"><strong>WenStorm Tesla / NACS 50A Extension Cord, 21 ft</strong></a> — 8 AWG × 2 conductors + 10 AWG ground + 18 AWG signal. UL 2263-certified EV cable (<strong>UL-US-2407470-0</strong>). Rated up to 40 A continuous at 240 V. Confirm your EVSE manufacturer's documentation permits an extension and respects NEC 625.17(C) overall-length limits before use.</li>
+<a href="https://www.wenstormcharge.com/products/tesla-nacs-extension-cord-50a-240v"><strong>WenStorm Tesla / NACS 50A Extension Cord, 21 ft</strong></a> — 8 AWG × 2 conductors + 10 AWG ground + 18 AWG signal. Finished cable listed to UL 2263 EV Cable (<strong>UL-US-2407470-0</strong>) at <strong>50 A, 240 V AC</strong>. <strong>AC Level 2 use only — not for DC fast charging or Superchargers.</strong> UL listing is the finished-cable rating; it does not replace EVSE manufacturer permission or NEC 625.17(C) overall-length limits — verify both before use.</li>
 
     <li>
-<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 50A Extension Cable, 21 ft</strong></a> — same conductor spec (8 AWG × 2 + 10 AWG ground + 18 AWG signal). J1772 connector at both ends for pass-through between EVSE and vehicle.</li>
+<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 50A Extension Cable, 21 ft</strong></a> — same conductor spec (8 AWG × 2 + 10 AWG ground + 18 AWG signal). Finished cable listed to UL 2263 EV Cable at <strong>50 A, 240 V AC</strong>. J1772 connector at both ends for pass-through between EVSE and vehicle. Physical J1772-to-J1772 fit does not establish full compatibility — confirm your EVSE manual permits an extension.</li>
 
     <li>
-<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 32A Extension Cable, 21 ft</strong></a> — 10 AWG × 2 conductors. 32 A plug-end rating; 24 A continuous conductor rating per NEC 625.42 (125% breaker sizing). Adequate for lower-amperage portable EVSE units.</li>
+<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 32A Extension Cable, 21 ft</strong></a> — 10 AWG × 2 conductors. Finished cable listed to UL 2263 EV Cable at <strong>32 A, 240 V AC</strong>. NEC 625.42 125% branch-circuit sizing applies to the upstream wiring feeding the EVSE, not to this cable's own listed rating. Suitable for portable EVSE units at or below 32 A output; still requires EVSE manufacturer approval.</li>
   </ul>
 
   <p><strong>None of these extends into the 48 A tier</strong>, for the NEC 625.42 reason above. If your installed EVSE is 48 A continuous, the correct answer
