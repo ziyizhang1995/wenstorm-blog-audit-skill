@@ -1,0 +1,305 @@
+<h2>TL;DR</h2>
+<p><strong>Generally, no.</strong> Do not place a household, RV or other supply-side extension cord between a wall outlet and an EV charger unless the charger manufacturer expressly permits that exact arrangement. Wire gauge alone does not make it approved. A vehicle-side J1772 or NACS extension is a different product category, but its rating, compatibility, complete-product certification, permitted cable length and manufacturer instructions must still be verified.</p>
+
+
+<h2 id="wall-vs-vehicle">Wall-side vs. vehicle-side extensions — which do you actually need?</h2>
+
+<p>"Extension cord for EV charger" means two completely different products depending on which end of the charging setup needs extending. The one-table decision below is the simplest way to tell them apart.</p>
+
+<table style="width: 100% !important; max-width: 100% !important; display: table !important; table-layout: fixed !important; min-width: 0 !important; overflow-x: visible !important; border-collapse: collapse !important; word-break: break-word !important; overflow-wrap: anywhere !important; margin: 20px 0 28px; font-size: 15px;">
+  <thead>
+    <tr>
+      <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"></th>
+      <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Wall-side extension (supply-side)</th>
+      <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Vehicle-side EV extension cable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>Goes between</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Wall outlet ↔ EVSE/mobile connector plug</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">EVSE handle ↔ vehicle charge port</td>
+    </tr>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>What it extends</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">The AC power feed to your charger</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">The charger's J1772 or NACS cord</td>
+    </tr>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>Carries what signal</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Raw 120 V or 240 V AC — no EV handshake</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">SAE J1772 (or NACS) pilot signal + AC + ground</td>
+    </tr>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>Manufacturer stance</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Nearly all EVSE manufacturers prohibit this. See NHTSA 16E-091 (adapter failures with Mobile Connector) and manufacturer manuals for scope.</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Permitted by many EVSE manufacturers IF the extension is a listed J1772-to-J1772 (or NACS-to-NACS) cable rated for the circuit.</td>
+    </tr>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>Example product</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Any household / RV extension cord with a NEMA plug on both ends — <strong>not an EV product</strong>
+</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2">WenStorm J1772 EV Extension Cable</a> · <a href="https://www.wenstormcharge.com/products/tesla-nacs-extension-cord-50a-240v">WenStorm Tesla/NACS Extension Cord</a>
+</td>
+    </tr>
+    <tr>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;"><strong>Our stance</strong></td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Avoid. Fix the outlet location or install a longer EVSE instead.</td>
+      <td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Acceptable with the right product + the NEC 625.17(C) 25 ft total-length rule respected (see below).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The rest of this article assumes you've located yourself on this table. Wall-side readers should read the "Why ordinary extension cords can be risky" and "If you're a renter" sections. Vehicle-side readers should jump straight to the "Do I need a bigger wire gauge?" wire-gauge table and the NEC 625.17(C) length rule below it.</p>
+
+
+<table style="width: 100% !important; max-width: 100% !important; display: table !important; table-layout: fixed !important; min-width: 0 !important; overflow-x: visible !important; border-collapse: collapse !important; word-break: break-word !important; overflow-wrap: anywhere !important; margin: 20px 0 28px; font-size: 15px;">
+<thead>
+<tr style="background: #f7f8fa; border-bottom: 2px solid #e5e7eb;">
+<th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Extension type</th>
+<th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Location in the charging path</th>
+<th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">General answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Household / NEMA cord</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Wall outlet → EVSE</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Generally prohibited unless expressly permitted by the EVSE manufacturer.</td>
+</tr>
+<tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">J1772 extension</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">EVSE connector → vehicle</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">May be usable after rating, certification and compatibility checks.</td>
+</tr>
+<tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">NACS / Tesla extension</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">EVSE connector → vehicle</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Equipment-specific — check the EVSE and vehicle instructions.</td>
+</tr>
+</tbody>
+</table>
+<!-- ws-buy-card: j1772-ev-extension-cable-level-2 -->
+<!-- ws-buy-card: tesla-nacs-extension-cord-50a-240v -->
+
+<p style="text-align: center; margin-top: -8px; margin-bottom: 32px; font-size: 13px;"><a href="/blogs/guides/ev-extension-cable-buyers-guide" style="color: #0b78b7; text-decoration: underline;">Compare in the Buyer's Guide →</a></p>
+<h2>Table of contents</h2>
+<ul>
+  <li>Wall-side vs. vehicle-side extensions — which do you actually need?</li>
+  <li>Why ordinary extension cords can be risky for EV charging</li>
+  <li>Related NHTSA history — the 2016 Tesla adapter recall</li>
+  <li>Check your specific EVSE's manual before extending</li>
+  <li>Do I need a bigger wire gauge if my extension cord is long — or if I'm charging at 48 amps?</li>
+  <li>U.S. electrical-code note — NEC 625.17(C)</li>
+  <li>If you're a renter or apartment dweller — the honest options</li>
+  <li>Warning signs — stop charging and inspect</li>
+  <li>Frequently asked questions</li>
+  <li>Related reading</li>
+</ul>
+<h2 id="the-physics">Why ordinary extension cords can be risky for EV charging</h2>
+<p>An extension cord inserted between the wall receptacle and an EV charger creates additional electrical connections in the charging path. Each new mating surface is a potential failure point under continuous Level 2 load, and each may sit outside the safety envelope the EV charger's manufacturer designed and tested for.</p>
+<ul>
+<li>
+<strong>Continuous load.</strong> EV charging can run for many hours, so a weak receptacle, undersized conductor, or high-resistance connection can generate heat over time.</li>
+<li>
+<strong>Additional connections.</strong> Every added plug-and-receptacle junction creates another potential high-resistance point.</li>
+<li>
+<strong>Voltage drop.</strong> Longer conductors increase voltage drop, particularly when the added cord's gauge is undersized for the load. This can trigger charger derating or fault codes, and it wastes energy as heat.</li>
+<li>
+<strong>Weather and physical exposure.</strong> Added junctions may sit in rain, standing water, doors, vehicle tires, or foot traffic — none of which the EVSE's original design accounts for.</li>
+<li>
+<strong>Manufacturer restrictions.</strong> Some EVSE manufacturers — including Tesla for its Gen 2 Mobile Connector — explicitly prohibit supply-side extension cords. Extending against those instructions may conflict with the equipment's safety listing and the manufacturer's warranty.</li>
+</ul>
+<p><strong>Tesla-specific example:</strong> Tesla documents temperature monitoring at multiple locations inside the Gen 2 Mobile Connector, including at the wall-plug interface. Tesla's Gen 2 Mobile Connector owner's manual explicitly prohibits using an extension cord to plug in the Mobile Connector. Inserting an extension between the wall and the Mobile Connector plug means the Tesla adapter is now connected to the extension's receptacle rather than directly to the building outlet — this moves Tesla's wall-plug temperature sensing away from the building receptacle where receptacle-side failures typically originate. See the <a href="https://www.tesla.com/sites/default/files/downloads/gen_2_mobile_connector_owners_manual_32_amp_en_US.pdf" rel="noopener" target="_blank">Tesla Gen 2 Mobile Connector manual</a> for the exact prohibition language.</p>
+<p><strong>For other EVSE brands</strong> (ChargePoint Home Flex, Wallbox Pulsar Plus, Emporia EV Charger, Grizzl-E, JuiceBox, etc.), read your specific unit's owner manual and installation guide. Some brands specify a directly-plugged connection; others document specific input-cable lengths; the reasons cited vary. Do not assume the Tesla-specific temperature-monitoring architecture applies to every brand — treat each manufacturer's guidance as authoritative for their own product.</p>
+<h2 id="nhtsa-evidence">Related NHTSA history — the 2016 Tesla adapter recall</h2>
+<p>In 2016, Tesla issued <a href="https://static.nhtsa.gov/odi/rcl/2016/RCLRPT-16E091-4763.PDF" rel="noopener" target="_blank">NHTSA recall 16E-091</a> covering specific NEMA 14-30, 10-30, and 6-50 adapters used with the Mobile Connector. Per the recall report, the root cause was poor ultrasonic welds inside the adapter housings, which contributed to elevated internal resistance and heat. The remedy was replacement adapters with improved construction and lower internal resistance — not a firmware or sensor change.</p>
+<p>Even Tesla-approved factory adapters have failed under continuous EV load because of construction issues invisible from the outside. That's a cautionary point for anyone considering an aftermarket cord or adapter that hasn't been specifically tested and listed for EV charging duty — not a claim that this specific recall proves any particular sensor architecture is universal.</p>
+<h2 id="what-manufacturers-say">Check your specific EVSE's manual before extending</h2>
+<p>Every EVSE manufacturer's installation guide or owner's manual is the authoritative source for whether — and how — an extension cord may be used with that specific product. There is no substitute for reading the document that came with your unit.</p>
+<p>Documented examples:</p>
+<ul>
+<li>
+<strong>Tesla Gen 2 Mobile Connector:</strong> the owner's manual explicitly prohibits using an extension cord to plug in the Mobile Connector. See the <a href="https://www.tesla.com/sites/default/files/downloads/gen_2_mobile_connector_owners_manual_32_amp_en_US.pdf" rel="noopener" target="_blank">Tesla Gen 2 Mobile Connector manual</a>.</li>
+<li>
+<strong>Tesla Wall Connector:</strong> designed and listed for hardwired installation. There is no supply-side cord to extend.</li>
+<li>
+<strong>ChargePoint Home Flex:</strong> the <a href="https://www.chargepoint.com/sites/default/files/resources/ChargePoint%20Home%20Flex%20Installation%20Guide%20CPH50.pdf" rel="noopener" target="_blank">installation guide</a> specifies a nearby outlet for the 12-inch input cable. Confirm whether your specific model permits any extension arrangement before adding one.</li>
+</ul>
+<p>For any other brand (Wallbox, Emporia, Grizzl-E, JuiceBox, and others), open your unit's owner's manual and search for "extension." If the manual is silent, contact the manufacturer directly before assuming an extension is acceptable. Do not rely on secondary sources — including this article — for a specific product's official position.</p>
+<h2>Do I need a bigger wire gauge if my extension cord is long — or if I'm charging at 48 amps?</h2>
+
+  <p>For purpose-built J1772 or NACS extensions from a listed manufacturer, wire gauge is fixed by the product's rating — you don't pick it, and you can't
+  safely upsize it after the fact. What you <em>can</em> do is choose the extension whose spec matches your charger's continuous current. <strong>At 32 amps, 8
+  AWG copper stays under 1% voltage drop at 40 feet. At 48 amps continuous, 8 AWG is no longer sufficient under NEC 625.42's 125% sizing rule — the circuit
+  needs 6 AWG conductors and a 60-amp breaker.</strong> Use the table below to check whether a given extension's gauge matches your charger's amperage before
+  you buy — or before you extend an installation you already own.</p>
+
+  <h3>EV extension cord — wire gauge vs. amperage vs. length reference table</h3>
+
+  <p><em>Assumptions:</em> copper conductors, uncoated, 75°C termination (per NEC 110.14(C)), 240 V single-phase, one-way cord length. Voltage-drop target ≤ 3%
+  per NEC 210.19(A)(1) Informational Note. Continuous ampacity sized per NEC 625.42 (EVSE = continuous load, conductor sized at 125% of load current).
+  Resistance values from NEC Chapter 9 Table 8.</p>
+
+  <table style="width: 100% !important; max-width: 100% !important; display: table !important; table-layout: fixed !important; min-width: 0 !important; overflow-x: visible !important; border-collapse: collapse !important; word-break: break-word !important; overflow-wrap: anywhere !important; margin: 20px 0 28px; font-size: 15px;">
+    <thead>
+      <tr>
+        <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Charger current (continuous)</th>
+        <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Required NEC 625.42 conductor ampacity (125%)</th>
+        <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Minimum copper AWG (short runs, ≤ 40 ft)</th>
+        <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Voltage drop at 25 ft, 8 AWG</th>
+        <th style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">Voltage drop at 40 ft, 8 AWG</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>12 A</strong> (Level 1 max)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">15 A</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">12 AWG</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.2 %</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.3 %</td>
+</tr>
+      <tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>24 A</strong> (typical mid-Level 2)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">30 A</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">10 AWG</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.4 %</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.6 %</td>
+</tr>
+      <tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>32 A</strong> (WenStorm portable Level 2)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">40 A</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">8 AWG</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.5 %</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.8 %</td>
+</tr>
+      <tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>40 A</strong> (NEMA 14-50 continuous limit)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">50 A</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">8 AWG</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.6 %</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">1.0 %</td>
+</tr>
+      <tr>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>48 A</strong> (48-amp hardwired EVSE)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">60 A</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">
+<strong>6 AWG</strong> (8 AWG fails NEC 625.42)</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">0.8 % — but fails NEC
+  ampacity</td>
+<td style="white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; vertical-align: top !important; padding: 8px 10px !important; border: 1px solid rgba(0,190,250,0.15) !important; min-width: 0 !important;">1.2 % — but fails NEC ampacity</td>
+</tr>
+    </tbody>
+  </table>
+
+  <h3>How to read this table</h3>
+
+  <ul>
+    <li>The "Minimum copper AWG" column is the smallest gauge that satisfies BOTH the NEC 625.42 continuous ampacity requirement AND the ≤ 3% voltage-drop
+  target at typical extension lengths.</li>
+    <li>Voltage drop is not the binding constraint at short (≤ 40 ft) EV-extension lengths — the NEC ampacity rule is. Even 8 AWG at 40 ft, 40 A holds voltage
+  drop under 1%.</li>
+    <li>The 48 A row is the exception: at 60 A required ampacity, 8 AWG copper is not sufficient under NEC Table 310.16 with 75 °C terminations. A 48 A
+  continuous circuit needs 6 AWG conductors and a 60 A breaker — which is why purpose-built EV extensions rated for the full 48 A tier are rare, and why
+  extending a 48 A installation with a portable cord is almost always the wrong approach.</li>
+  </ul>
+
+  <h3>Why the numbers are lower than you'd guess</h3>
+
+  <p>Most household extension cords are sized for peak intermittent loads — a shop vacuum's 15 A start-up, not a car's 32 A continuous draw for 8 hours. EV
+  charging is a continuous load, defined by NEC 625.42 as "in operation for 3 hours or more." Continuous loads require the conductor to be sized at 125% of the
+  load current, not 100%. That's why a 32 A EVSE runs on a 40 A breaker with 8 AWG wire — and why a 20 A rated extension cord marketed as "heavy-duty" is not
+  adequate for any Level 2 charging use, even if the plug and the receptacle mechanically fit.</p>
+
+  <h3>Cable-length limit that overrides the gauge math</h3>
+
+  <p>Even if the wire gauge is correct, NEC 625.17(C) caps the total EVSE cord-plus-extension length at 25 ft unless a cable-management system is part of the
+  listed EVSE. Voltage drop was never the primary reason — code was written to prevent unmanaged cord runs in accessible areas. See the next section for the
+  full rule and the practical implication for renters and multi-vehicle households.</p>
+
+  <h3>The WenStorm gauge in each product</h3>
+
+  <p>For readers picking a product to match this table:</p>
+
+  <ul>
+    <li>
+<a href="https://www.wenstormcharge.com/products/tesla-nacs-extension-cord-50a-240v"><strong>WenStorm Tesla / NACS 50A Extension Cord, 21 ft</strong></a> — 8 AWG × 2 conductors + 10 AWG ground + 18 AWG signal. UL 2263-certified EV cable (<strong>UL-US-2407470-0</strong>). Rated up to 40 A continuous at 240 V. Confirm your EVSE manufacturer's documentation permits an extension and respects NEC 625.17(C) overall-length limits before use.</li>
+
+    <li>
+<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 50A Extension Cable, 21 ft</strong></a> — same conductor spec (8 AWG × 2 + 10 AWG ground + 18 AWG signal). J1772 connector at both ends for pass-through between EVSE and vehicle.</li>
+
+    <li>
+<a href="https://www.wenstormcharge.com/products/j1772-ev-extension-cable-level-2"><strong>WenStorm J1772 32A Extension Cable, 21 ft</strong></a> — 10 AWG × 2 conductors. 32 A plug-end rating; 24 A continuous conductor rating per NEC 625.42 (125% breaker sizing). Adequate for lower-amperage portable EVSE units.</li>
+  </ul>
+
+  <p><strong>None of these extends into the 48 A tier</strong>, for the NEC 625.42 reason above. If your installed EVSE is 48 A continuous, the correct answer
+  is not an extension cord — it's relocating the EVSE closer to the parking spot, or adding a second listed 48 A branch circuit.</p>
+<h2 id="local-code">U.S. electrical-code note — NEC 625.17(C)</h2>
+<p><strong>NEC 625.17(C) limits the overall usable EVSE cord/cable length to 25 ft unless a cable-management system is part of the listed EVSE.</strong> For portable EVSE, that measurement runs from the attachment plug to the vehicle connector. For fastened-in-place equipment, the output-cable measurement runs from the EVSE to the vehicle connector. States and municipalities adopt different NEC editions and may amend these requirements — the <a href="https://elkgrove.gov/sites/default/files/city-files/Departments/Building/solar-and-ev/residential-electric-vehicle-charging-station-submittal-checklist.pdf" rel="noopener" target="_blank">City of Elk Grove residential EV charging station checklist</a> is one example that expressly enforces the 25 ft limit. Confirm the rules enforced by your local authority having jurisdiction before adding an extension.</p>
+<h2 id="level-1-renters">If you're a renter or apartment dweller — the honest options</h2>
+<p>Renters have four honest options for EV charging that don't require an extension cord and don't require you to override your EVSE manufacturer's instructions. In priority order:</p>
+<ul>
+<li>
+<strong>Ask your landlord or HOA about a proper receptacle install.</strong> A licensed electrician can add a dedicated 120V outlet near your parking spot in most cases. Some states have "right-to-charge" statutes that reduce landlord objections; check your state's current law.</li>
+<li>
+<strong>Use a workplace or public charger.</strong> ChargePoint, EVgo, and Electrify America stations are increasingly widespread. Combined with weekend charging trips, many low-mileage commuters get by without home charging at all.</li>
+<li>
+<strong>Consider a portable Level 2 charger that plugs directly into a properly rated, dedicated 240V receptacle</strong> that a licensed electrician has verified is suitable for your intended EVSE load (with landlord permission). No extension cord involved.</li>
+<li>
+<strong>If you must use any charging cord</strong> — including the vehicle's included 120V cordset — follow the EVSE manufacturer's instructions exactly, including any restrictions on extension cords. Do not improvise workarounds.</li>
+</ul>
+<p>Per the <a href="https://afdc.energy.gov/fuels/electricity-benefits" rel="noopener" target="_blank">DOE Alternative Fuels Data Center</a>, Level 1 at 120V adds roughly 2–5 miles of range per hour. Commuters driving under 40 miles per day can typically charge fully overnight on Level 1 alone if the outlet is available for 8–12 hours.</p>
+<h2 id="warning-signs">Warning signs — stop charging and inspect</h2>
+<p>Charging connectors normally warm up under continuous load; that alone isn't a problem. But any of the following signs means stop, disconnect at the breaker, and have a licensed electrician inspect the receptacle before resuming:</p>
+<ul>
+<li>Any connector or plug body feels <strong>unusually hot</strong> — hotter than you've noticed on prior charge sessions with the same equipment</li>
+<li>Any receptacle face is <strong>discolored, blackened, or shows visible melt marks</strong> around the plug slots</li>
+<li>
+<strong>Faint plastic-burning or acrid smell</strong> anywhere in the charging path — cord, plug, receptacle, or EVSE brick</li>
+<li>The plug fits <strong>loosely in the receptacle</strong> or wobbles when you touch it</li>
+<li>The EVSE display or app shows repeated <strong>fault codes, derating events, or trip resets</strong>
+</li>
+<li>The <strong>circuit breaker for the outlet trips repeatedly</strong> — the panel is telling you something in the circuit is not right</li>
+</ul>
+<p>Continuing to charge after any of these signs is how small issues become fires.</p>
+<p>Some portable EVSEs include a handle-side thermal cutoff — a temperature sensor inside the connector that interrupts the charging session when the handle temperature reaches 85°C (185°F) and resumes automatically once it drops below 70°C (158°F). WenStorm's Level 2 Portable is one example. This is a device-side protection at the vehicle end of the cable, not a wall-receptacle overheat sensor — a hot receptacle at the wall is only caught if heat propagates back through the plug and cable to the handle. It does not substitute for a sound receptacle, correctly sized conductors, or compliance with NEC 625.17(C) when extending.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Is it safe to use an extension cord for a Level 1 (120V) trickle charger?</h3>
+<p>The correct answer depends entirely on what your specific Level 1 cordset's manufacturer instructs. Follow your vehicle owner's manual and the cordset's included instructions. Do not rely on secondary sources — including this article — for a specific product's official position.</p>
+<h3>Why does Tesla explicitly restrict extension cords with the Mobile Connector?</h3>
+<p>Tesla's Gen 2 Mobile Connector owner's manual documents temperature monitoring at multiple locations inside the Mobile Connector, including at the wall-plug interface, and prohibits using an extension cord to plug in the Mobile Connector. When an extension is inserted, the Tesla plug connects to the extension's receptacle rather than directly to the building receptacle. This relocates the monitored wall-plug interface and introduces another plug-and-receptacle junction where resistance and heat can develop. Using equipment contrary to Tesla's instructions may affect warranty coverage for resulting damage; actual outcomes depend on the cause and the applicable policy or warranty terms. This is Tesla's documented position for the Mobile Connector specifically — it's not a universal claim about every EVSE brand. See the <a href="https://www.tesla.com/sites/default/files/downloads/gen_2_mobile_connector_owners_manual_32_amp_en_US.pdf" rel="noopener" target="_blank">Tesla Gen 2 Mobile Connector manual</a>.</p>
+<h3>What gauge extension cord do I need for a Level 2 EV charger?</h3>
+<p>Wire gauge alone does not make a wall-side extension acceptable — your EVSE manufacturer's instructions are the authoritative source. If the question is about a car-side J1772 or NACS extension (a different product category), the correct answer is a purpose-built EV cable with a documented current rating that meets or exceeds your EVSE's maximum output, plus verification that the total configuration is permitted by your EVSE manual and local code.</p>
+<h3>Does a 10 AWG Cord Make Level 1 Extension Charging Safe?</h3>
+<p>No—not by itself. A thicker conductor can reduce voltage drop and conductor heating, but it does not remove the additional plug connection, weather exposure, receptacle-condition risk or manufacturer restrictions. If the EVSE manual prohibits extension cords, upgrading to 10 AWG does not override that prohibition.</p>
+<h3>Will using an extension cord void my EV or EVSE warranty?</h3>
+<p>Warranty coverage depends on the specific policy language and on the cause of any damage claim. If damage traces back to an extension cord used against manufacturer instructions, the manufacturer may deny coverage for that specific damage. Read your EV and EVSE warranty terms carefully and retain purchase receipts.</p>
+<h3>What about NEMA 14-50 extension cords marketed for RV use?</h3>
+<p>An RV extension cord's current rating alone does not establish whether it's permitted with any particular EVSE. Regardless of the cord's marketing, your EVSE manufacturer's instructions are the authoritative source — if the manual restricts supply-side extensions, that restriction applies whether the cord is sold for RV, welding, or general outdoor use. Check your EVSE's owner manual before pairing with any aftermarket cord.</p>
+<h3>Can I extend my Tesla Wall Connector's cable?</h3>
+<p>Tesla Wall Connectors are hardwired installations designed for a specific cable length. Tesla does not publish approval for adding a third-party NACS extension to the Wall Connector's output cable. If you need more reach, the manufacturer-supported solution is a new Wall Connector installed closer to your parking spot. Do not add an aftermarket extension to a Tesla Wall Connector unless Tesla's documentation expressly permits your exact configuration.</p>
+<h3>What's the difference between "extension cord" and "extension cable" in EV context?</h3>
+<p>Content and marketing use both interchangeably, but industry convention is loose. What matters is which side of the EVSE the extension sits on: wall-outlet-to-EVSE (supply side) is often prohibited or restricted by the EVSE manufacturer; EVSE-to-car (vehicle side) with a purpose-built EV cable may be an option when the complete configuration is permitted by the EVSE and vehicle instructions and applicable local code.</p>
+<h3>How do I tell a J1772 extension cable from a household extension cord on Amazon?</h3>
+<p>Look at the connector ends. A J1772 extension has a round 5-pin J1772 connector on both ends — physically incompatible with any household receptacle. A household extension cord has a standard NEMA plug (5-15, 6-20, 14-50, etc.) on one end and a matching receptacle on the other. If either end is a NEMA connector, it's a wall-outlet extension and cannot go between your wall and EVSE. If both ends are J1772 (or both NACS), it's a vehicle-side extension and inserts between the EVSE and your car.</p>
+<h2>Related reading</h2>
+<ul>
+<li>
+<a href="/blogs/guides/ev-extension-cable-buyers-guide">EV Extension Cable Buyer's Guide: J1772 vs NACS, Length, and What Not to Do</a> — the full product-decision walkthrough</li>
+<li>
+<a href="/blogs/guides/25-ft-ev-charger-cable-enough">Is a 25-Foot EV Charger Cable Long Enough?</a> — how to measure the routed path</li>
+<li>
+<a href="/blogs/guides/ev-charging-outlet-wear-warning-signs">EV Charging Outlet Wear: 7 Warning Signs</a> — receptacle safety for the outlet your EVSE plugs into</li>
+<li>
+<a href="/blogs/guides/j1772-vs-nacs-what-is-changing-in-2026">J1772 vs NACS: What's Actually Changing in 2026</a> — connector-standard transition context</li>
+</ul>
+<div style="border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 20px; font-size: 14px; color: #4a5568;" itemscope="" itemtype="https://schema.org/Person">
+<p style="margin: 0;">Written by <strong itemprop="name">Erik Nyholm</strong>, <span itemprop="jobTitle">EV Charging Specialist</span> at WenStorm. Erik covers electrical safety, receptacle and connector wear, cold-weather charging behavior, and NEMA / J1772 / NACS spec nuance.</p>
+</div>
+<p> </p>
