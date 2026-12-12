@@ -17,3 +17,4 @@ j1772-extension-cable-fit-guide
 nacs-extension-cord-buying-guide
 ev-extension-cable-vs-new-circuit
 ioniq-5-portable-charger-fit-check
+nema-14-50-ev-charger-guide

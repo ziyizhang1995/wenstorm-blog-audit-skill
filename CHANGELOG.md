@@ -1,3 +1,17 @@
+## v2.2 — 2026-12-12 (Keyword Preservation Rule + blog-keyword-density-audit integration)
+
+**Added**
+- **Rule 6 — Keyword Preservation** permanently added to `skill/SKILL.md`. Mandatory for every `revise` of a live article with GSC traffic. Requires before/after keyword-frequency + density comparison, preserves primary keyword count + placement, flags any primary keyword drop ≥10% as HARD FLAG. Explicitly bans keyword stuffing for the audit.
+- `skill/keyword_preservation_check.py` — reusable helper that produces the comparison table (--before / --after / --keywords / optional --intentional-loss). Exit 1 on any HARD FLAG.
+- `skill/_shared/keyword-density-audit/` — snapshot of the sibling `blog-keyword-density-audit` skill (SKILL.md + counter.py + blog_keyword_density_v2.py). The skill provides the DOM-aware editorial extractor + positional-dedup keyword-family matching that Rule 6 relies on.
+
+**Session articles (through 2026-12-12 15:00 UTC)**
+- EXP-021 blog #139 ev-extension-cable-vs-new-circuit (new URL, published 2026-11-30)
+- EXP-022 ioniq-5-portable-charger-fit-check (min-touch conversion, published 2026-12-12 10:47 UTC)
+- EXP-023 nema-14-50-ev-charger-guide (CTR + conversion min-touch revision + conciseness pass, published 2026-12-12 11:45 UTC + 12:00 UTC — two pushes, same experiment umbrella)
+
+## v2.1 — 2026-12-12 (centralized product-spec reference)
+(unchanged from v2.1 entry below)
 # Changelog
 
 Version numbers here track the SKILL's capability (not the articles).

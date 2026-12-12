@@ -169,7 +169,72 @@ For purchase-intent articles, the script evaluates:
   - \>8,000 → NEEDS_REVISION (move a CTA higher)
 - If the article signals purchase intent but has no scenario selector AND no comparison table → NEEDS_REVIEW (consider adding one to speed decisions)
 
-### Conversion measurement baseline (recorded at publish time)
+### Rule 6 — Keyword Preservation (v2.2, 2026-12-12)
+
+When optimizing an EXISTING article for purchase conversion, preserve its existing SEO strengths. This rule is MANDATORY for every `revise` of a live article that has measurable GSC traffic.
+
+### Before modifying the article
+
+1. **Identify primary and secondary keywords** using actual GSC query data for this URL (28-day or 90-day window — pass handles via the GSC export; the skill does not auto-pull this).
+2. **Record the baseline**: article body word count, per-keyword frequency, keyword density (%), and keyword placement in H1 / H2 / TL;DR / meta title / meta description.
+3. **Identify existing headings and paragraphs that address high-impression queries.** These are the article's current SEO load-bearing elements — changing them risks breaking ranking.
+
+### After modifying the article
+
+1. **Run the same keyword-extraction method** on the revised body for before/after parity.
+2. **Preserve primary keyword occurrences.** A drop >10% in a primary keyword count is a HARD FLAG for review before publish.
+3. **Preserve keywords in H1, H2 headings, TL;DR, meta title, meta description.** Structural placement carries more weight than body-density.
+4. **Preserve existing search-intent coverage** and related technical terminology.
+5. **Do not replace specific, relevant terminology with generic marketing language.** ("Level 2 charger" > "home charger"; "NEMA 14-50" > "240V outlet"; "Tesla Mobile Connector" > "Tesla charger.")
+6. **Do NOT introduce keyword stuffing.** No arbitrary target density. A density decrease because of added useful content is acceptable — but it must be EXPLAINED in the revision log.
+
+### Required deliverable: BEFORE/AFTER comparison table
+
+Every `revise` on a live article with GSC traffic must produce a table:
+
+| Keyword | Tier | GSC Impressions | Before Count | After Count | Before Density | After Density | Status |
+|---|---|---|---|---|---|---|---|
+
+Status values:
+- `=` — unchanged
+- `+N` — N occurrences added
+- `-N` — N occurrences removed
+- `-N% PRIMARY` — HARD FLAG. Primary keyword dropped ≥10%. Requires owner review before publish.
+- `n/a` — keyword not present in either version (e.g., long-tail candidate not applicable to this article)
+- Explanatory tag (e.g. "intentional — avoid 'mph' per 2026-12-12 directive") if the loss was a deliberate substitution
+
+### Automation
+
+The `blog-keyword-density-audit` sibling skill owns the counting logic. Invoke via `scripts/keyword_preservation_check.py`:
+
+```bash
+# BEFORE any revision — freeze the keyword profile against the baseline HTML.
+# If no profile exists, the skill discovers one from GSC first (auto-pull via
+# service-account creds at GOOGLE_CREDS_PATH).
+python3 scripts/keyword_preservation_check.py freeze --handle <handle>
+
+# AFTER the revised body is prepared — produce the Rule 6 comparison table.
+# Exit code is non-zero if HARD FLAGS fire; use it as a pre-publish gate.
+python3 scripts/keyword_preservation_check.py compare --handle <handle> \
+    --before baselines/article-snapshots/<handle>.pre-<expXXX>.html \
+    --after  <revised-body.html>
+```
+
+Thresholds (editorial review triggers, not ranking requirements):
+- Primary keyword family density drops ≥ 10% relative → HARD FLAG
+- Primary keyword lost from H1 / meta title / meta description / TL;DR → HARD FLAG
+- Secondary / commercial drops ≥ 25% relative → REVIEW
+- Editorial word count changes ± 30% → REVIEW
+
+Review the Markdown report at `reports/keyword_density/<handle>/compare_<date>/compare_report.md` before publish. HARD FLAGS require explicit owner sign-off; REVIEWs can be acknowledged inline in the tracking doc.
+
+### Rationale
+
+A revision that technically improves conversion can still net-negative if it demolishes the article's organic reach. The comparison table makes any trade-off visible before the push — so if a conversion edit also drops a primary keyword 30%, the owner can decide whether the conversion lift is worth the ranking risk, rather than discovering the ranking loss at T+30.
+
+---
+
+## Conversion measurement baseline (recorded at publish time)
 
 When analytics data is available, the baseline table in every audit report is populated with:
 GSC impressions (28-day) · GSC clicks · Organic CTR · Average search position · Article landing sessions · Product CTA clicks · Add-to-cart events · Attributed Shopify orders · Purchase revenue.
