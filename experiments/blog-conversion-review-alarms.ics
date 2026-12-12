@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WenStorm Content Ops//Blog Conversion Review Alarms//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:WenStorm Blog Conversion Review
+X-WR-TIMEZONE:America/New_York
+X-WR-CALDESC:T+7 / T+14 / T+30 review windows for the 5 pilot blogs pushed 2026-12-12
+
+BEGIN:VEVENT
+UID:wenstorm-blog-review-tplus7-2026-12-19@wenstormcharge.com
+DTSTAMP:20261212T160000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:T+7 blog review — 5 pilot blogs pushed 2026-12-12
+DESCRIPTION:Pull GSC + GA4 deltas on the 5 blogs pushed 2026-12-12.\n\nArticles:\n  1. nema-14-50-ev-charger-guide (EXP-023)\n  2. ioniq-5-portable-charger-fit-check (EXP-022 + keyword-strengthen + meta rewrite)\n  3. ev-charger-tripping-breaker (EXP-024 + keyword-strengthen + threshold-fix)\n  4. tesla-dryer-outlet-adapter (Risk 1 Gen 3 inclusion)\n  5. can-you-use-extension-cord-ev-charger (EXP-025 Push 1+2+3 + consolidation)\n\nMetrics to pull:\n  - GSC 7-day: impressions / clicks / CTR / avg position (vs the 7-day before 2026-12-12)\n  - GA4 7-day: organic landing sessions / engaged sessions / scroll depth\n  - Shopify: pageviews / cart-adds attributable to these 5 handles\n\nNOTE: cross-article referral confound (all 5 pushed same day). Treat as "early signal" not verdict.\n\nFiles to update:\n  - reports/seo_experiments/exp022-ioniq5-min-touch-conversion-tracking.md\n  - reports/seo_experiments/exp023-nema1450-ctr-min-touch-tracking.md\n  - reports/seo_experiments/exp024-tripping-breaker-tracking.md\n  - reports/seo_experiments/exp025-cyuec-conversion-plus-byline-tracking.md
+LOCATION:https://search.google.com/search-console
+CATEGORIES:BLOG,SEO,REVIEW,T+7
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T+7 blog review due today — 5 pilot blogs pushed 2026-12-12
+TRIGGER:-PT1H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T+7 blog review tomorrow — pull GSC + GA4 for 5 pilot blogs
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:wenstorm-blog-review-tplus14-2026-12-26@wenstormcharge.com
+DTSTAMP:20261212T160000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:T+14 blog review — 5 pilot blogs pushed 2026-12-12
+DESCRIPTION:14-day CTR + engagement verdict pull.\n\nSame 5 articles as T+7 review (see Dec 19 event).\n\nMetrics:\n  - GSC 14-day deltas vs the 14-day window before 2026-12-12\n  - GA4 14-day organic sessions + engaged-session rate\n  - Compare to T+7 results — is the trend consolidating or reverting?\n\nIf any article shows CTR regression > 15% vs its pre-push 14-day CTR, flag for rollback review.
+LOCATION:https://search.google.com/search-console
+CATEGORIES:BLOG,SEO,REVIEW,T+14
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T+14 blog review due today
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:wenstorm-blog-review-tplus30-2027-01-11@wenstormcharge.com
+DTSTAMP:20261212T160000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:T+30 blog review — 5 pilot blogs pushed 2026-12-12 (purchase attribution window)
+DESCRIPTION:30-day review — first window where purchase attribution is meaningful.\n\nSame 5 articles. By this date:\n  - If blog_product_click event instrumentation is live (my recommended Step 1), compute buy-card CTR per article\n  - GA4 30-day organic landing sessions\n  - Shopify order-attribution via UTM / Note Attributes (if instrumented) for purchases referred from each blog\n  - AI citation benchmark run (20-prompt) if due\n\nDELIVERABLE: write a 1-page "what moved / what didn't" synthesis to reports/seo_experiments/t30-synthesis-2027-01-11.md with 1 of 4 verdicts per article:\n  - Observed improvement (specific metric moved, control URLs didn't)\n  - Observed regression (specific metric fell — decide rollback vs continue)\n  - Insufficient evidence (traffic too low to judge)\n  - Confounded (another change prevents attribution)\n\nThen plan the next 30 days of experiments based on what moved.
+LOCATION:https://analytics.google.com
+CATEGORIES:BLOG,SEO,REVIEW,T+30
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T+30 blog review due today — write synthesis + plan next 30-day experiments
+TRIGGER:-PT1H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T+30 blog review in 3 days — pre-pull data
+TRIGGER:-P3D
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:wenstorm-blog-instrumentation-2026-12-15@wenstormcharge.com
+DTSTAMP:20261212T160000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Build blog_product_click GA4 event (prerequisite for T+30 attribution)
+DESCRIPTION:Theme-side work: build the blog_product_click event on ws-buy-card markers so T+30 review on 2027-01-11 has real purchase attribution data.\n\nSpec:\n  dataLayer.push({\n    event: 'blog_product_click',\n    blog_handle: '<article handle>',\n    product_handle: '<product handle in marker>',\n    buy_card_position: '<N-th buy-card from top>',\n    scroll_depth_pct: <0-100>\n  });\n\nPair with Shopify Note Attribute capture or UTM pass-through so purchases attribute back to the originating blog + specific buy-card position.\n\nWithout this, the T+30 review on 2027-01-11 has nothing to measure for conversion — only CTR + sessions.\n\nEstimated effort: ~1 day of Whisper theme work.
+LOCATION:Whisper theme (live, id=185665814817)
+CATEGORIES:BLOG,THEME,INSTRUMENTATION,HIGH
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Build blog_product_click GA4 event today
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+
+END:VCALENDAR
