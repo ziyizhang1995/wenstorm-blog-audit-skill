@@ -4,6 +4,20 @@
 **Author:** audit synthesis (3 parallel repo inspections + cross-repo diff)
 **Status:** GATED — review required before any Phase 2 implementation starts
 
+## G-decisions resolved (2026-12-26)
+
+| | Owner decision |
+|---|---|
+| G1 | Forward-merge `CHATGPT_REVISION_HANDOFF.md` + `STATE.md` into canonical repo; delete `purchase-intent-blog-audit/` from suite repo. |
+| **G2** | **OVERRIDE of my recommendation.** New skill lives in **its own private repo** — `wenstorm-blog-improvement-skill` — parallel to `wenstorm-blog-audit-skill`. Owner's reason: track every article modification + see whether the skill actually works in isolation. |
+| G3 | Operational 37-col registry becomes canonical. Pure superset — no renames. |
+| G4 | v3 = baseline producer, v2 = compliance checker, new skill = execution planner. They stack, not compete. |
+| G5 | 6-field append-only `decisions.jsonl` at `data/decisions.jsonl` in the operational repo. |
+
+Sections 4 and 5 below still describe the thin-orchestration architecture.
+Only the LOCATION changes: `wenstorm-blog-improvement-skill/skill/` instead
+of `wenstorm-blog-audit-skill/skill/blog-improvement/`.
+
 ---
 
 ## Executive summary
